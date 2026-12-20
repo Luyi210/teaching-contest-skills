@@ -31,8 +31,8 @@
     "id": "innovation",
     "title": "教学创新指导",
     "file": "contest-innovation.zip",
-    "size": 9698,
-    "sha256": "4caa8e4dfcea5459113b6741d3b52d99230e5d3dd360d98cdbf864fd54ffd117"
+    "size": 18015,
+    "sha256": "0cc1d323dc5237ce2780d1753d82fd6603792fed78ed28be7dd304b5034fdb08"
   },
   {
     "id": "review",
@@ -59,7 +59,7 @@
     "id": "all",
     "title": "全部八个备赛 Skill",
     "file": "all-skills.zip",
-    "size": 108024,
-    "sha256": "e99973484e42c67f8f69e62cc0988b3a636efb806fc3c9cb7b49008bd60b0780"
+    "size": 116341,
+    "sha256": "606c37dcb92216f00ede5ddae94cfc9fe46d67670a94ebbf4af573e0ac4c7362"
   }
 ]
