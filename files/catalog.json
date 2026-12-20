@@ -45,8 +45,8 @@
     "id": "jury",
     "title": "模拟评委",
     "file": "contest-jury.zip",
-    "size": 9478,
-    "sha256": "433703dd26eaf61cf36b534a3e81099695e758183d59563423511c9a489e0092"
+    "size": 14783,
+    "sha256": "c2dc7fc4f1389323a901d4fec39bbbc31f622e2dc7ba83edefe65c2a3b3e56d9"
   },
   {
     "id": "support",
@@ -59,7 +59,7 @@
     "id": "all",
     "title": "全部八个备赛 Skill",
     "file": "all-skills.zip",
-    "size": 126677,
-    "sha256": "eadf6fe68be070a32bcb59d26badd21ed588f1cc05b176316589379dc9563d48"
+    "size": 131982,
+    "sha256": "0b2db0d474cc005ce4af181f1eda276f43bafe93ad6127145e1250f6eb5eecfd"
   }
 ]
