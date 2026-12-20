@@ -38,8 +38,8 @@
     "id": "review",
     "title": "材料审核",
     "file": "contest-review.zip",
-    "size": 9731,
-    "sha256": "564b8b8c460956e50457a586a90a290e70ff747cfd39b01989e4b19a5a51f31a"
+    "size": 15321,
+    "sha256": "9b08059257a944f052a8f0e476569e414eefdf29f52c3b11d25818604081d645"
   },
   {
     "id": "jury",
@@ -59,7 +59,7 @@
     "id": "all",
     "title": "全部八个备赛 Skill",
     "file": "all-skills.zip",
-    "size": 121087,
-    "sha256": "86a5f4f0cd87ef96b93b87f2c58934b9007382a78d5205f2f5db44ab8d81b46f"
+    "size": 126677,
+    "sha256": "eadf6fe68be070a32bcb59d26badd21ed588f1cc05b176316589379dc9563d48"
   }
 ]
