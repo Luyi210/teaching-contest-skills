@@ -3,475 +3,345 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="小老师是面向青教赛和教创赛参赛教师的桌面备赛助手。在这里了解个人工作台、体验模拟评委、下载 Mac 试用版和 8 项备赛 Skill。">
 <meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="适配复旦大学青教赛和教创赛的 8 项备赛技能。提供独立 ZIP 下载、使用示例和文件校验。个人交流项目，非官方发布。">
-<title>教师教学比赛备赛工具箱</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='2' width='30' height='28' rx='5' fill='%231f54a7'/%3E%3Cpath d='M5 8q6-1 10 2v14q-4-3-10-2zM17 10q4-3 10-2v14q-6-1-10 2z' fill='white'/%3E%3C/svg%3E">
-<style>
-:root{--ink:#122f50;--text:#283e56;--muted:#526982;--blue:#1f54a7;--pale:#eff5fd;--rule:#dce5f0;--gap:clamp(1rem,4vw,3.5rem);color-scheme:light;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;line-height:1.65;color:var(--text);background:#fff;font-size:100%;font-variant-numeric:tabular-nums}
-*{box-sizing:border-box}
-body,h1,h2,p,blockquote,ol{margin:0}
-body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);overflow-wrap:anywhere}
-.wrap{width:min(calc(100% - 2 * var(--gap)),67rem);margin-inline:auto}
-a{color:var(--blue);text-underline-offset:.22em}
-button,a,summary{font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:#cee1ff;cursor:pointer}
-button{border:0;background:transparent;padding:0;color:var(--blue)}
-a:hover,button:hover{color:#073a86;text-decoration:underline}
-:focus-visible{outline:3px solid #1866dd;outline-offset:3px;border-radius:.3rem}
-h1,h2{text-wrap:balance;color:var(--ink)}
-[id]{scroll-margin-block-start:1.5rem}
-.skip{position:absolute;inset:.5rem auto auto 1rem;padding:.55rem .9rem;background:#fff;transform:translateY(-160%)}
-.skip:focus{transform:none}
-.symbols{position:absolute;width:0;height:0;overflow:hidden}
-.icon{width:1.25rem;height:1.25rem;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;flex:none}
-header{border-bottom:1px solid var(--rule)}
-.head,.identity,nav,.actions,.line,.take,summary,.copy,.switch,.sample-top,.return{display:flex;align-items:center}
-.head,.line,.sample-top{justify-content:space-between;gap:.6rem}
-.head{min-height:4.2rem;flex-wrap:wrap}
-.identity{gap:.6rem;font-weight:650;color:var(--ink);letter-spacing:.04em}
-.identity svg{width:2rem;height:2rem}
-nav{gap:clamp(.75rem,3.5vw,2rem);font-size:.94rem}
-nav a,.take,.return{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-nav a{color:var(--text)}
-.hero{display:grid;align-items:center;padding-block:clamp(2rem,4vw,3.1rem) clamp(2rem,4vw,3rem);gap:1.5rem}
-h1{font:700 clamp(1.6rem,6.6vw,2.67rem)/1.32 "Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",serif;letter-spacing:.02em}
-.lead{margin-top:.75rem;font-size:clamp(1rem,1.65vw,1.1rem)}
-.notice,.size,footer,.hash,.version,.guide summary,.copy,.switch{color:var(--muted);font-size:.92rem}
-.notice{margin-top:.3rem}
-.actions{margin-top:1.4rem;gap:.5rem 1.1rem;flex-wrap:wrap}
-.take{justify-content:center;gap:.45rem;color:var(--blue);font-weight:550;padding:.45rem .65rem;border-radius:.42rem}
-.take:hover{background:#e9f1ff;color:#103e86;text-decoration:none}
-.primary{background:var(--blue);color:white;padding:.65rem 1.05rem;font-size:1rem;border-radius:.42rem;gap:.65rem;min-height:3rem}
-.primary:hover{background:#133e86;color:white}
-.primary .icon{stroke-width:2.1}
-.version{display:flex;gap:.55rem;align-items:center}
-.version .size:not(:empty)::before{content:"/";padding-right:.55rem;color:#96a7bc}
-.art{display:none;width:100%;height:auto;max-width:19rem;justify-self:end}
-.line{flex-wrap:wrap;min-height:3.25rem;padding-bottom:.36rem}
-h2{font-size:1.2rem;letter-spacing:.02em;font-weight:650}
-.switch,.copy,.guide summary{gap:.4rem;min-height:44px;color:var(--blue)}
-.switch .icon,.copy .icon,.return .icon{width:1rem;height:1rem}
-.archive,.guide{border-top:2px solid #224d81}
-.file{position:relative;border-bottom:1px solid var(--rule)}
-.file details{display:block}
-summary{list-style:none}
-summary::-webkit-details-marker{display:none}
-.file summary{display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:.35rem .65rem;padding:1rem 0;min-height:4.45rem}
-.file summary:hover .name,.file details[open] .name,.guide summary:hover{color:var(--blue);text-decoration:underline;text-underline-offset:.2em}
-.paper{grid-column:1;grid-row:1;width:1.75rem;height:2.1rem;stroke:var(--blue);color:var(--blue);fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.55}
-.name{color:var(--ink);font-size:1.05rem;font-weight:620;padding-right:5.3rem}
-.blurb{grid-column:1/-1;color:#465c73}
-.how{display:inline-flex;align-items:center;gap:.25rem;grid-column:1/-1;font-size:.9rem;color:var(--blue)}
-.how .icon,.guide .icon{width:1rem;height:1rem}
-details[open]>summary .arrow{transform:rotate(180deg)}
-.get{position:absolute;top:.67rem;right:0;display:flex;align-items:center;justify-content:flex-end}
-.get .size{display:none}
-.get .take{font-size:1rem}
-.get .icon{width:1.06rem;height:1.06rem}
-.file:target{border-color:#80a7d5}
-.sample{margin-bottom:1.1rem;padding:.8rem 1rem 1.15rem;border-radius:.38rem;background:#f2f6fb;color:#284362}
-.sample-top{font-size:.93rem;color:#455f7b}
-blockquote{font-size:1rem;line-height:1.85;color:var(--ink);max-width:49em}
-.hash{margin-top:.8rem;border-top:1px solid #dae4f0;padding-top:.75rem;line-height:1.6}
-code{font-family:"SFMono-Regular",Consolas,monospace;font-size:.94em;overflow-wrap:anywhere;white-space:normal;color:#31516e}
-.hash code{display:block;margin-top:.3rem;font-size:.9em;user-select:all}
-.hash a{text-decoration:underline}
-.guide{margin-block:clamp(2.75rem,6vw,4rem) 3rem;padding-top:1.25rem}
-.guide h2{margin-bottom:.85rem}
-ol{padding-left:1.42rem}
-li{padding:.25rem 0 .25rem .35rem;line-height:1.8}
-li::marker{color:var(--blue);font-weight:650}
-.guide details{margin-top:1rem;border-block:1px solid var(--rule);padding-block:.35rem}
-.guide details[open]{padding-bottom:1.3rem}
-.guide details p{margin:.5rem 0}
-.guide .hash{border:0;padding-top:0}
-.privacy{padding-top:1.1rem;font-size:.97rem;color:#425a73}
-footer{border-top:1px solid var(--rule);padding:1rem 0 calc(1rem + env(safe-area-inset-bottom));background:#f6f9fc}
-.return{gap:.3rem}
-[hidden]{display:none!important}
-@media(max-width:32rem){
- .identity{font-size:.96rem;gap:.4rem}
- .identity svg{width:1.65rem}
- nav{gap:.8rem;font-size:.9rem}
- nav a:last-child{display:none}
- .head{min-height:3.55rem}
- .file summary{grid-template-columns:1.75rem minmax(0,1fr) auto;row-gap:.35rem}
- .file .name{padding-right:0}
- .how{grid-row:1;grid-column:3}
- .blurb{margin:.1rem 0 .45rem}
- .file .get{position:static;justify-content:space-between;padding:0 0 .75rem}
- .file .get .size{display:block}
- .get .take{background:var(--pale);padding-inline:.85rem}
- .file .get .take:hover{background:#dceaff}
- .file summary{padding-bottom:0}
- .sample{margin:.35rem 0 .75rem}
-}
-@media(min-width:32.01rem){
- .file summary{grid-template-columns:1.85rem minmax(0,1fr) auto;width:calc(100% - 6.5rem);gap:.25rem 1rem}
- .blurb{grid-column:2/-1}
- .how{grid-column:3;grid-row:1}
- .name{padding-right:0}
- .get{top:1rem;right:0;flex-direction:column-reverse;align-items:center}
- .get .size{display:block;font-size:.8rem}
- .sample{margin-left:2.85rem;padding-inline:1.3rem}
- .hash code{display:inline;margin-left:.75rem}
-}
-@media(min-width:47rem){
- .hero{grid-template-columns:minmax(0,1fr) 27%;gap:2rem}
- h1{font-size:clamp(2.1rem,3.8vw,2.67rem)}
- .art{display:block}
- .guide{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:2rem}
- .guide h2{padding-top:.25rem}
-}
-@media(min-width:58rem){
- .file summary{grid-template-columns:1.9rem 8.25rem minmax(0,1fr) auto;gap:1.1rem;width:calc(100% - 12.25rem);padding:.8rem .15rem}
- .blurb{grid-column:3;grid-row:1}
- .how{grid-column:4}
- .get{top:.8rem;right:0;flex-direction:row;gap:1.35rem}
- .get .size{font-size:.87rem}
- .sample{margin-left:11.4rem;padding:1rem 1.6rem 1.35rem}
-}
-@media(pointer:fine){html{overscroll-behavior:none}}
-@media(prefers-reduced-motion:no-preference){
- .arrow{transition:transform .14s ease}
-}
-@media print{
- header,.take,.switch,.how,.return,.copy,.art{display:none}
- .file summary{padding:.3rem;width:100%}
- .file{break-inside:avoid}
-}
-</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<link rel="canonical" href="https://luyi210.github.io/teaching-contest-skills/">
+<meta property="og:title" content="小老师｜教师教学比赛备赛助手">
+<meta property="og:description" content="准备青教赛、教创赛。体验模拟评委，下载 Mac 版与八项备赛 Skill。">
+<meta property="og:url" content="https://luyi210.github.io/teaching-contest-skills/">
+<meta property="og:image" content="https://luyi210.github.io/teaching-contest-skills/assets/teacher.png">
+<link rel="icon" href="assets/seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/official.css">
+<title>小老师 · 复旦大学教师比赛参赛 Agent</title>
+<script defer src="assets/landscape.js"></script>
+<script defer src="assets/official.js"></script>
+<script defer src="assets/rehearsal.js"></script>
 </head>
 <body id="top">
-<a class="skip" href="#library">跳至技能目录</a>
-<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
- <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
- <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
- <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
- <symbol id="sheet" viewBox="0 0 32 38"><path d="M4 2h16l8 8v24q0 2-2 2H4q-2 0-2-2V4q0-2 2-2Z" fill="#edf4ff" stroke="#7a9bc7" stroke-width="1.2"/><path d="M20 2v7q0 1 1 1h7" fill="#cfdef8" stroke="#7a9bc7" stroke-width="1.2"/></symbol>
+<a class="skip" href="#main">跳到正文</a>
+<svg width="0" height="0" aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="arrowdown" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+ <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5zm-9 5v10l9 5 9-5V7M12 12v10M7.5 4.5l9 5v4"/></symbol>
+ <symbol id="dup" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+ <symbol id="mac" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="1.5"/><path d="M2 20h20M10 7h4"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+ <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></symbol>
+ <symbol id="magnify" viewBox="0 0 24 24"><path d="M4 10V4h6M4 14v6h6M14 4h6v6m0 4v6h-6"/></symbol>
+ <symbol id="fold" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
-<header>
- <div class="wrap head">
-  <div class="identity">
-   <svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="#1f54a7" stroke-width="1.8" stroke-linejoin="round">
-    <path d="M2 9q9-1 16 3 7-4 16-3v19q-9-1-16 3-7-4-16-3z" fill="#1f54a7"/>
-    <path d="M4 5q8-1 14 4 6-5 14-4v19q-8-1-14 4-6-5-14-4z" fill="#fff"/><path d="M18 9v19M8 11l6 2m-6 4 6 2"/>
-    <path d="M22 7v13l3-3 3 1V5z" fill="#5189dd" stroke="none"/>
-   </svg>
-   备赛资料室
-  </div>
-  <nav aria-label="页面导航"><a href="#library">技能目录</a><a href="#guide">使用说明</a><a href="#verify">文件校验</a></nav>
+<header class="siteHead">
+ <div class="wrap navline">
+  <a class="brand" href="#top"><img width="40" height="40" src="assets/seal.svg" alt=""><b>小老师</b><span>教师教学比赛备赛助手</span></a>
+  <nav id="siteNav" aria-label="主导航">
+   <a href="#tour">个人工作台</a><a href="#try">在线体验</a><a href="#downloads">下载中心</a><a href="#faq">使用指南</a>
+  </nav>
+  <button data-share class="shareLink" aria-haspopup="dialog" aria-label="分享官网"><svg class="ico" aria-hidden="true"><use href="#share"/></svg><span>分享官网</span></button>
+  <button id="menu" aria-label="展开导航" aria-expanded="false" aria-controls="siteNav"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
  </div>
 </header>
-<main class="wrap">
- <section class="hero" aria-labelledby="title">
-  <div>
-   <h1 id="title">教师教学比赛备赛工具箱</h1>
-   <p class="lead">为准备复旦大学青教赛、教创赛的老师整理了 8 项 Skill，可按需选用。</p>
-   <p class="notice">个人交流项目，非官方发布。赛事要求请以当届正式通知为准。</p>
-   <div class="actions">
-    <a class="take primary" href="files/all-skills.zip" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载全部 8 项</a>
-    <div class="version"><span translate="no">v0.16.0</span><span class="size" data-size="all">ZIP</span></div>
+<main id="main">
+<section class="cover" aria-labelledby="title">
+ <div class="scenery" aria-hidden="true">
+<div class="moon"></div>
+<svg class="hills" viewBox="0 0 1600 960" preserveAspectRatio="none">
+<defs>
+<linearGradient id="wash" x2="0" y2="1"><stop stop-color="var(--ridge)"/><stop offset="1" stop-color="var(--rock)" stop-opacity=".02"/></linearGradient>
+<linearGradient id="lake" x2="0" y2="1"><stop stop-color="var(--cloud)" stop-opacity=".6"/><stop offset=".6" stop-color="var(--water)" stop-opacity=".31"/><stop offset="1" stop-color="var(--water)" stop-opacity=".82"/></linearGradient>
+<filter id="washout" x="-8%" width="116%" y="-8%" height="116%"><feTurbulence baseFrequency=".017 .072" numOctaves="3" type="fractalNoise" seed="23" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<g fill="url(#wash)" filter="url(#washout)">
+<path opacity=".16" d="M-20 382L95 432L161 398Q195 402 230 440L334 469L425 419L527 464L617 484L716 535L850 488L953 453L1034 467L1225 393L1290 424L1345 406L1389 426L1478 375L1550 400L1620 386V679H-20Z"/>
+<path opacity=".24" d="M-20 428 69 445 135 473 163 472 272 513 380 490 453 523 555 558 619 542 764 626 918 549 1031 559 1134 511 1214 527 1274 485 1330 479 1388 425 1456 462 1481 452 1620 498V707H-20Z"/>
+<path opacity=".29" d="M-20 492 60 468 210 550 325 584 428 559 484 581 507 578 694 678 902 668 951 622 1102 585 1148 549 1189 555 1277 517 1352 521 1443 493 1537 459 1620 437V723H-20Z"/>
+<path opacity=".4" d="M-20 520Q62 520 156 562L249 588L333 612L433 645L520 657L618 709L725 740H924L1136 662L1235 638L1300 596L1321 599L1392 565L1449 567L1620 514V777H-20Z"/>
+</g>
+<path fill="url(#lake)" d="M0 721H1600V960H0Z"/>
+<g id="reeds" color="var(--wood)"></g>
+<g stroke="var(--cloud)" opacity=".73" stroke-width="1.7" stroke-linecap="round" id="water"></g>
+</svg>
+<svg class="birds" viewBox="0 0 152 84" fill="currentColor">
+<path d="M2 39q11-4 22 2Q31 28 45 27 36 30 25 46 15 38 2 39M74 15q9-2 16 4Q99 9 109 11 98 13 90 23q-7-8-16-8M69 62q8-5 18 0 4-6 12-6-6 1-12 10-10-5-18-4"/>
+</svg>
+<svg class="hall" viewBox="0 0 570 270">
+<defs>
+  <g id="firs" fill="currentColor"><path d="M-2 0 0-111 2 0"/><path d="M0-106 -11-87 -6-89 -19-73 -12-75 -26-60 -16-63 -28-47 -19-49 -33-28 -20-30 -36-13 -1-21 34-13 17-28 32-24 20-48 30-43 14-63 23-61 9-78 18-74 9-88 11-85Z"/></g>
+  <g id="wing"><path fill="currentColor" d="M0 0h128v55H0z"/>
+    <path fill="var(--paper)" opacity=".77" d="M7 7h12v18H7zm21 0h12v18H28zm21 0h12v18H49zm21 0h12v18H70zm21 0h12v18H91zm21 0h12v18h-12zM7 31h12v18H7zm21 0h12v18H28zm21 0h12v18H49zm21 0h12v18H70zm21 0h12v18H91zm21 0h12v18h-12z"/>
+  </g>
+  <g id="tower">
+   <path fill="currentColor" d="M-35 0v-62h70V0ZM-45-65V-80h90v15Z"/>
+   <path fill="var(--paper)" d="M-25-60h5v51h-5zm22 0h6v51h-6zm23 0h5v51h-5z"/>
+   <path fill="currentColor" d="M-38-99v-42h76v42Z"/>
+   <path fill="var(--paper)" d="M-32-137h8v37h-8zm17 0h8v37h-8zm20 0h8v37H5zm18 0h8v37h-8z"/>
+   <path fill="currentColor" d="M-65-132Q-44-131-25-158l-6-7q31 6 62 0l-6 7q19 27 40 26L44-123h-88ZM-75-78Q-44-79-30-109q30 4 60 0Q44-79 75-78l-21 9H-54ZM0-186l2 27h-4Z"/>
+   <path fill="none" stroke="var(--paper)" stroke-width="2" d="M-44-127h88M-51-73h102"/>
+  </g>
+</defs>
+
+<g transform="translate(194 224)" opacity=".92">
+  <use href="#wing" x="-165" y="-28"/><use href="#wing" x="37" y="-28"/>
+  <path fill="currentColor" d="M-187-28q28-1 41-29h287q17 27 46 29l-12 5H-175Z"/>
+  <path fill="none" stroke="var(--paper)" stroke-width="3" d="M-160-28h320"/>
+  <use href="#tower" transform="translate(0,-20) scale(.79)"/>
+  <path fill="currentColor" d="M-40-26v-19h80v19H36v48h-72v-48Z"/>
+  <path fill="var(--paper)" d="M-29-27h8V5h-8zm17 0h8V5h-8zm16 0h8V5H4zm17 0h8V5h-8z"/>
+</g>
+<g id="trees" filter="url(#washout)"></g>
+<path d="M0 232Q75 225 147 230L304 232Q361 236 439 243L453 248L561 254Q428 258 315 254L231 257L0 252Z" fill="currentColor"/>
+</svg>
+<svg class="twig" viewBox="0 0 485 344">
+<defs>
+ <g id="flower">
+  <g fill="var(--blossom)"><path d="M0 1C-14-17-5-23 1-19 10-23 11-10 0 1M0 0Q13-22 19-11Q25-3 0 0M0-1Q26-4 16 10Q15 17 0-1M0 0Q13 20-2 19Q-13 19 0 0M0 0Q-16 19-19 7Q-24-4 0 0"/></g>
+  <path d="M-1 0l-3-6L1-3 6-7 4-1 8 2 2 3 0 8-1 3-8 4Z" fill="var(--rose)" opacity=".92"/>
+  <circle cx="0" cy="0" r="1.4" fill="#bb853e"/>
+ </g>
+</defs>
+<g fill="currentColor" opacity=".82">
+<path d="M496 30C457 60 403 109 351 127Q312 138 278 151C211 163 204 150 145 184Q88 216 8 214Q82 221 147 190Q188 172 224 170Q203 205 138 217Q184 212 215 193L237 169Q266 165 293 158Q335 145 356 141Q339 155 319 189Q287 219 250 242Q298 216 326 195C352 156 373 141 401 129Q437 108 449 102L498 78Z"/>
+<path d="M151 187Q133 165 87 157Q131 167 144 190ZM309 144Q325 110 342 93Q350 78 350 40Q356 82 348 96T317 149ZM321 189Q312 242 259 298Q314 249 329 186ZM399 126Q396 79 351 37Q396 76 408 121ZM71 214Q43 248 9 253Q41 242 65 212Z"/>
+</g>
+<g stroke="currentColor" stroke-width="1.3" fill="none" opacity=".87">
+<path d="M152 187l15-29m-75 49-18-14m149-24-19-31m-69 51-35 5m215 8 12 20m-17 17 22 5m-3-131-9-19m-55 70 19-40m-86 80 2 15m-154 23 1 13m352-174 14-27"/>
+<path d="M145 185Q114 183 106 152M62 222Q34 220 21 207M322 206Q335 230 327 254M324 111Q322 83 297 62M274 268Q263 262 239 270M201 169Q184 151 183 136M357 46Q360 61 384 68M340 171Q333 146 339 133"/>
+</g>
+<g id="petals"></g>
+</svg>
+<div class="grain"></div>
+</div>
+ <div class="wrap mast">
+  <div class="intro">
+   <h1 id="title">备赛路上，<br>有位小老师<span>。</span></h1>
+   <p>陪你准备青教赛和教创赛。<br>读懂通知，安排磨课，练习回应评委的追问。</p>
+   <div class="heroactions">
+    <a class="btn primary" href="mac/xiaolaoshi-0.16.0-mac-arm64.zip" download><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载 Mac 版</a>
+    <a class="btn outline" href="files/all-skills.zip" download><svg class="ico" aria-hidden="true"><use href="#box"/></svg>下载 8 项 Skill</a>
    </div>
+   <p class="version">试用版 0.16.0　适用于 Apple 芯片 Mac，macOS 14 及以上</p>
+   <a class="trial" href="#practice"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path fill="currentColor" stroke="none" d="m10 7.7 6.5 4.3-6.5 4.3z"/></svg>先试一轮模拟评委</a>
   </div>
-  <svg class="art" width="304" height="194" viewBox="0 0 304 194" fill="none" aria-hidden="true">
-   <defs>
-    <pattern id="grid" x="6" y="3" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M13 0H0v13" stroke="#dce9fb" stroke-width="1.1"/></pattern>
-    <g id="binder"><rect width="157" height="113" rx="5" fill="currentColor"/><path d="M15 0v113" stroke="#183e83" stroke-opacity=".65"/></g>
-   </defs>
-   <rect x="27" y="26" width="247" height="143" fill="url(#grid)"/>
-   <g transform="rotate(-10 136 99)">
-    <use href="#binder" x="42" y="61" color="#183e80"/>
-    <rect x="46" y="59" width="151" height="110" rx="3" fill="#dce9fe" stroke="#183e80" stroke-width="1.1"/>
-    <path d="M51 165h142" stroke="#8da9d1"/>
-    <use href="#binder" x="43" y="49" color="#275cb0"/>
-   </g>
-   <g transform="rotate(5 163 86)" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="71" y="32" width="169" height="125" rx="6" fill="#c2d5f0"/>
-    <rect x="72" y="25" width="169" height="125" rx="6" fill="#194b99"/>
-    <rect x="77" y="24" width="164" height="122" rx="5" fill="#eaf2fe" stroke="#164994"/>
-    <rect x="77" y="20" width="164" height="122" rx="5" fill="white" stroke="#184f9e" stroke-width="1.6"/>
-    <path d="M97 21v120M146 37v87" stroke="#cfddf2"/>
-    <path d="M70 38h13m-13 17h13m-13 17h13M70 89h13m-13 17h13m-13 17h13" stroke="#183e80" stroke-width="4"/>
-    <path d="M108 40h26m-26 18h23m-23 18h25m-25 18h19m-19 18h24m25-72h56m-56 18h37m-37 18h51m-51 18h26m-26 18h41" stroke="#a8c3ea" stroke-width="3"/>
-    <path d="M108 40h25m24 0h39" stroke="#2c5fac" stroke-width="4"/>
-    <path d="m219 54 3 3 7-8m-10 38 3 3 7-8" stroke="#2663bd" stroke-width="2.2"/>
-    <path d="M241 36h8q3 0 3 3v16q0 3-3 3h-8" fill="#3067bc"/>
-    <path d="M241 66h8q3 0 3 3v16q0 3-3 3h-8" fill="#83ace5"/>
-    <path d="M241 96h8q3 0 3 3v16q0 3-3 3h-8" fill="#bbd4f8"/>
-    <path d="M190 19v24l7-6 7 6V19" fill="#194e9f"/>
-   </g>
-   <g transform="translate(271 62) rotate(39)" stroke-linejoin="round">
-    <path d="M-1 6h11v109l-5 15-6-15Z" fill="#9cb5da" opacity=".4"/>
-    <path d="M0 111V5a5 5 0 0 1 5-5h3q5 0 5 5v106l-6.5 17z" fill="#f8dea1" stroke="#184279" stroke-width="1.3"/>
-    <path d="M1 13h11v98H1z" fill="#f3b753"/><path d="M8 13h4v98H8z" fill="#e3973c"/>
-    <path d="M0 9h13v7H0z" fill="#bed3ee" stroke="#194788"/>
-    <path d="m3 120 3.5 8 3.5-8Z" fill="#123969"/>
-   </g>
-  </svg>
- </section>
- <section aria-labelledby="library">
-  <div class="line"><h2 id="library">技能目录</h2>
-   <button class="switch" type="button" id="expand" hidden><svg class="icon" aria-hidden="true"><path d="M5 4h14M5 20h14M12 8v8M8 12h8"/></svg><span>展开全部用法</span></button>
-  </div>
-  <div class="archive">
-   <article class="file" id="rules">
-    <details>
-     <summary>
-      <svg aria-hidden="true" class="paper" viewBox="0 0 32 38"><use href="#sheet"/><path d="M8 15h8M8 20h5M8 25h4m8-1 4 5"/><circle cx="18.5" cy="21" r="4"/></svg>
-      <strong class="name">赛事咨询</strong><span class="blurb">先查这一轮的资格、交件要求与评审流程。</span>
-      <span class="how">用法<svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg></span>
-     </summary>
-     <div class="sample">
-      <div class="sample-top">可以这样问</div>
-      <blockquote>我要准备青教赛上海市赛。请按这份当届通知，列出报名前要交的材料，标清每条依据和还要向院系确认的问题。</blockquote>
-      <div class="hash" data-hash="rules"><a href="files/catalog.json">查看 SHA-256 校验清单</a></div>
-     </div>
-    </details>
-    <div class="get">
-     <span class="size" data-size="rules">ZIP</span>
-     <a class="take" href="files/contest-rules.zip" aria-label="下载赛事咨询 ZIP" download>
-      <svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载
-     </a>
-    </div>
-   </article>
-   <article class="file" id="diagnosis">
-    <details>
-     <summary>
-      <svg aria-hidden="true" class="paper" viewBox="0 0 32 38"><use href="#sheet"/><path d="M8 28v-9m7 9V14m7 14v-6M6 28h18"/><path d="m18 17 2 2 4-5"/></svg>
-      <strong class="name">参赛诊断</strong><span class="blurb">比较候选课程，判断适合的组别或赛道。</span>
-      <span class="how">用法<svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg></span>
-     </summary>
-     <div class="sample">
-      <div class="sample-top">可以这样问</div>
-      <blockquote>我教两门本科课，一门课程体系成熟，一门有三年的改革记录。请一次问我一个问题，帮我比较哪门课更适合参赛。</blockquote>
-      <div class="hash" data-hash="diagnosis"><a href="files/catalog.json">查看 SHA-256 校验清单</a></div>
-     </div>
-    </details>
-    <div class="get">
-     <span class="size" data-size="diagnosis">ZIP</span>
-     <a class="take" href="files/contest-diagnosis.zip" aria-label="下载参赛诊断 ZIP" download>
-      <svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载
-     </a>
-    </div>
-   </article>
-   <article class="file" id="plan">
-    <details>
-     <summary>
-      <svg aria-hidden="true" class="paper" viewBox="0 0 32 38"><use href="#sheet"/><rect x="7" y="15" width="16" height="13" rx="1.6"/><path d="M7 19h16m-12-6v4m8-4v4m-8 6h1m3 0h1m3 0h1"/></svg>
-      <strong class="name">备赛规划</strong><span class="blurb">按课表和交件日倒排试讲、录课与修改。</span>
-      <span class="how">用法<svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg></span>
-     </summary>
-     <div class="sample">
-      <div class="sample-top">可以这样问</div>
-      <blockquote>还有 4 周交件。我周三有真实课堂，周五下午能集中备课。请先列出一周内可以完成的工作，给试讲后的修改留出时间。</blockquote>
-      <div class="hash" data-hash="plan"><a href="files/catalog.json">查看 SHA-256 校验清单</a></div>
-     </div>
-    </details>
-    <div class="get">
-     <span class="size" data-size="plan">ZIP</span>
-     <a class="take" href="files/contest-plan.zip" aria-label="下载备赛规划 ZIP" download>
-      <svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载
-     </a>
-    </div>
-   </article>
-   <article class="file" id="lesson">
-    <details>
-     <summary>
-      <svg aria-hidden="true" class="paper" viewBox="0 0 32 38"><use href="#sheet"/><path d="M7 14h17v11H7zM15.5 25v4M12 29h7m-8-8 3-3 3 3 3-4"/></svg>
-      <strong class="name">教学设计指导</strong><span class="blurb">选好教学节段，逐段打磨提问、板书和活动。</span>
-      <span class="how">用法<svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg></span>
-     </summary>
-     <div class="sample">
-      <div class="sample-top">可以这样问</div>
-      <blockquote>学生能背出公式，却不会判断公式适用的条件。这一段我有 20 分钟，怎么用一个主问题引出观察、解释和迁移？请标出板书要留下的内容。</blockquote>
-      <div class="hash" data-hash="lesson"><a href="files/catalog.json">查看 SHA-256 校验清单</a></div>
-     </div>
-    </details>
-    <div class="get">
-     <span class="size" data-size="lesson">ZIP</span>
-     <a class="take" href="files/contest-lesson.zip" aria-label="下载教学设计指导 ZIP" download>
-      <svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载
-     </a>
-    </div>
-   </article>
-   <article class="file" id="innovation">
-    <details>
-     <summary>
-      <svg aria-hidden="true" class="paper" viewBox="0 0 32 38"><use href="#sheet"/><path d="M12 25c0-3-3-3-3-7a6 6 0 0 1 12 0c0 4-3 4-3 7ZM13 29h4M15 25v-5m-2-2 2 2 2-2"/></svg>
-      <strong class="name">教学创新指导</strong><span class="blurb">配对匿名成绩，回查证据，复盘教学改动。</span>
-      <span class="how">用法<svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg></span>
-     </summary>
-     <div class="sample">
-      <div class="sample-top">可以这样问</div>
-      <blockquote>8 人中有 6 人完成两次测评，后测 4 人达标，课件却写了 75%。请帮我核对分母，列出要回查的段落、页码和录像时刻，再给一段能用于汇报的表述。</blockquote>
-      <div class="hash" data-hash="innovation"><a href="files/catalog.json">查看 SHA-256 校验清单</a></div>
-     </div>
-    </details>
-    <div class="get">
-     <span class="size" data-size="innovation">ZIP</span>
-     <a class="take" href="files/contest-innovation.zip" aria-label="下载教学创新指导 ZIP" download>
-      <svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载
-     </a>
-    </div>
-   </article>
-   <article class="file" id="review">
-    <details>
-     <summary>
-      <svg aria-hidden="true" class="paper" viewBox="0 0 32 38"><use href="#sheet"/><path d="m7 16 2 2 4-5m-6 12 2 2 4-5m3-6h7m-7 9h7"/></svg>
-      <strong class="name">材料审核</strong><span class="blurb">逐份核对交件、匿名和证据，定位差异并复查。</span>
-      <span class="how">用法<svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg></span>
-     </summary>
-     <div class="sample">
-      <div class="sample-top">可以这样问</div>
-      <blockquote>教创赛国赛网评，报告写后测达标 4/6，汇报第 8 页写 75%。请帮我核对样本、分母和出处，再列出换稿后要复查的位置。</blockquote>
-      <div class="hash" data-hash="review"><a href="files/catalog.json">查看 SHA-256 校验清单</a></div>
-     </div>
-    </details>
-    <div class="get">
-     <span class="size" data-size="review">ZIP</span>
-     <a class="take" href="files/contest-review.zip" aria-label="下载材料审核 ZIP" download>
-      <svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载
-     </a>
-    </div>
-   </article>
-   <article class="file" id="jury">
-    <details>
-     <summary>
-      <svg aria-hidden="true" class="paper" viewBox="0 0 32 38"><use href="#sheet"/><path d="M10 13h10q3 0 3 3v6q0 3-3 3h-6l-5 4v-4q-2 0-2-3v-6q0-3 3-3zM11 18h8m-8 3h5"/></svg>
-      <strong class="name">模拟评委</strong><span class="blurb">三类专家接续追问，引用原答说明依据和改法。</span>
-      <span class="how">用法<svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg></span>
-     </summary>
-     <div class="sample">
-      <div class="sample-top">可以这样问</div>
-      <blockquote>教创赛国赛，我想用平台访问量说明学习成效。请让学科、教学和竞赛三位专家各问一次，等我回答后再追问。最后引用原答指出一处需要补足的证据，给我一个可复练的改法。</blockquote>
-      <div class="hash" data-hash="jury"><a href="files/catalog.json">查看 SHA-256 校验清单</a></div>
-     </div>
-    </details>
-    <div class="get">
-     <span class="size" data-size="jury">ZIP</span>
-     <a class="take" href="files/contest-jury.zip" aria-label="下载模拟评委 ZIP" download>
-      <svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载
-     </a>
-    </div>
-   </article>
-   <article class="file" id="support">
-    <details>
-     <summary>
-      <svg aria-hidden="true" class="paper" viewBox="0 0 32 38"><use href="#sheet"/><path d="M15 28S6.5 22.5 6.5 17.5a4.4 4.4 0 0 1 8.5-1.6 4.4 4.4 0 0 1 8.5 1.6Q23.5 22.5 15 28z"/></svg>
-      <strong class="name">陪伴与记忆</strong><span class="blurb">沿用经你确认的备赛习惯，接着上次练。</span>
-      <span class="how">用法<svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg></span>
-     </summary>
-     <div class="sample">
-      <div class="sample-top">可以这样问</div>
-      <blockquote>每周五午休我有 10 分钟，想先练课堂提问。请先和我核对哪些内容适合记住，再建议这次可以做的一件事。如果我问作品能得几分，请帮我找可核对的证据和改法。</blockquote>
-      <div class="hash" data-hash="support"><a href="files/catalog.json">查看 SHA-256 校验清单</a></div>
-     </div>
-    </details>
-    <div class="get">
-     <span class="size" data-size="support">ZIP</span>
-     <a class="take" href="files/contest-support.zip" aria-label="下载陪伴与记忆 ZIP" download>
-      <svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载
-     </a>
-    </div>
-   </article>
-  </div>
- </section>
- <section class="guide" aria-labelledby="guide">
-  <h2 id="guide">使用说明</h2>
-  <div>
-   <ol>
-    <li><strong>选一个问题。</strong>还没定课，可先用「参赛诊断」。已经写好教案，可先用「教学设计指导」。点击目录中的「用法」查看提问示例。</li>
-    <li><strong>下载并解压。</strong>每个技能都有独立的 <code translate="no">SKILL.md</code> 说明文件。使用支持 Skill 的工具时，按该工具的导入说明添加技能，保留同目录下的参考文件。</li>
-    <li><strong>带上自己的情况。</strong>在工具中选取相应技能，再说明赛事、赛段和课程。也可以直接阅读说明，借用示例提问。涉及本届要求时，请用正式通知逐条核对。</li>
-   </ol>
-   <p class="privacy">下载包只含技能文件，不含桌面软件、模型服务或个人档案。文档读取、视频分析和跨次记忆等能力取决于使用工具。八项指导都以具体改进为目标，不为参赛作品估分、排名或预测获奖。向其他工具提供课堂材料前，请先移除师生身份信息。</p>
-   <details id="verify">
-    <summary><svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg>如何核对下载文件？</summary>
-    <p>对刚下载的 ZIP 计算 SHA-256，再与下方完整包或目录中单项「用法」里的校验值逐字核对。若不一致，请重新下载并确认版本。</p>
-    <p>macOS 可在终端输入 <code translate="no">shasum -a 256</code>，留一个空格后把压缩包拖入终端并按回车。Windows 可在 PowerShell 使用 <code translate="no">Get-FileHash -Algorithm SHA256</code> 后接压缩包路径。</p>
-    <div class="hash" data-hash="all"><a href="files/catalog.json">查看完整包 SHA-256 校验值</a></div>
-    <p><a href="files/catalog.json" download>下载全部文件的校验清单（JSON）</a></p>
-   </details>
-  </div>
- </section>
-</main>
-<footer>
- <div class="wrap line">
-  <span>教师教学比赛备赛工具箱　<span translate="no">v0.16.0</span></span>
-  <a class="return" href="#top">回到页首<svg aria-hidden="true" class="icon"><path d="M5 5h14m-7 16V9m-5 5 5-5 5 5"/></svg></a>
+  <button id="pet" type="button" aria-label="点小老师，换一条备赛建议">
+   <span class="shadow"></span>
+   <img fetchpriority="high" id="teacher" src="assets/teacher.png" width="376" height="630" alt="身穿藏青正装的桌面小老师">
+   <span id="voice" aria-live="polite">老师好，今天想练哪一段？</span>
+  </button>
  </div>
-</footer>
-<script>
-(() => {
- 'use strict';
- const files = [...document.querySelectorAll('.file details')];
- const button = document.getElementById('expand');
- function reflect(){
-  const open = files.every(el => el.open);
-  button.querySelector('span').textContent = open ? '收起全部用法' : '展开全部用法';
-  button.querySelector('path').setAttribute('d','M5 4h14M5 20h14M8 12h8'+(open?'':'M12 8v8'));
- }
- function openTarget(){
-  const target = document.getElementById(location.hash.slice(1));
-  if(!target) return;
-  const panel = target.matches('details') ? target : target.querySelector('details');
-  if(panel) panel.open = true;
- }
- button.hidden = false;
- button.addEventListener('click',() => {
-  const next = !files.every(el => el.open);
-  for(const el of files) el.open = next;
-  reflect();
- });
- window.addEventListener('hashchange',openTarget);
- document.querySelector('a[href="#verify"]').addEventListener('click',()=>document.getElementById('verify').open = true);
- openTarget();
- for(const el of files) {
-  el.addEventListener('toggle',reflect);
-  const prompt = el.querySelector('blockquote');
-  const copy = document.createElement('button');
-  copy.className = 'copy';
-  copy.type = 'button';
-  copy.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">复制示例</span>';
-  const label = copy.querySelector('span');
-  let reset;
-  copy.addEventListener('click',async () => {
-   clearTimeout(reset);
-   try{
-    await navigator.clipboard.writeText(prompt.textContent);
-    label.textContent = '已复制';
-   }catch{
-    const selection = window.getSelection();
-    if(selection) selection.selectAllChildren(prompt);
-    label.textContent = '请手动复制所选文字';
-   }
-   reset = setTimeout(()=>label.textContent = '复制示例',3500);
-  });
-  el.querySelector('.sample-top').append(copy);
- }
- // All nine downloads are ordinary relative links. Enhance their metadata
- // only when this page and the matching release manifest share an origin.
- if(!['http:','https:'].includes(location.protocol)) return;
- const bytes = new Intl.NumberFormat('zh-CN',{maximumFractionDigits:1});
- fetch('files/catalog.json',{mode:'same-origin',credentials:'omit',cache:'no-cache'}).then(r=>r.ok?r.json():null).then(items=>{
-  if(!Array.isArray(items)) return;
-  for(const box of document.querySelectorAll('[data-hash]')){
-   const id = box.dataset.hash;
-   const expected = id==='all' ? 'all-skills.zip' : 'contest-'+id+'.zip';
-   const info = items.find(x=>x && x.id===id && x.file===expected);
-   if(!info || !Number.isSafeInteger(info.size) || info.size<=0 || !/^[0-9a-f]{64}$/i.test(info.sha256)) continue;
-   const size = document.querySelector('[data-size="'+id+'"]');
-   size.textContent = (id==='all'?'ZIP　':'')+bytes.format(info.size/1024)+'\u00a0KB';
-   size.title = expected+'　'+bytes.format(info.size)+' 字节';
-   const code = document.createElement('code');
-   code.translate = false;
-   code.textContent = info.sha256;
-   box.replaceChildren((id==='all'?'完整包 ':'')+'SHA-256 ',code);
-  }
- }).catch(()=>{ /* The static manifest link and all downloads remain available. */ });
-})();
-</script>
+</section>
+<section id="tour" class="wrap block" aria-labelledby="tourTitle">
+ <div class="sectionTitle">
+  <h2 id="tourTitle">个人备赛工作台</h2>
+  <p>桌面版按复旦大学备赛手册区分赛事和赛段。<br>选择一项指导，看看老师实际使用的界面。</p>
+ </div>
+ <div class="tourGrid">
+  <div class="tourList" role="group" aria-label="查看八项指导"><button data-skill="rules" aria-pressed="false" aria-controls="workshot"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M6 9l2 .6M6 13l2 .6"/></svg><span>赛事咨询</span><i aria-hidden="true"></i><small>打开对应赛段，按手册页码核对材料。导入本届通知，看看哪些日期和附件还需向院系确认。</small></button>
+<button data-skill="diagnosis" aria-pressed="false" aria-controls="workshot"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0Zm-1.4 4.2L21 21M6.5 10l2 2 3-4"/></svg><span>参赛诊断</span><i aria-hidden="true"></i><small>在两门课之间拿不定主意？把学生难点、授课经历、已经积累的证据放在一起比较。</small></button>
+<button data-skill="plan" aria-pressed="false" aria-controls="workshot"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM8 3v4m8-4v4M3 10h18M7 14h3m-3 3h6"/></svg><span>备赛规划</span><i aria-hidden="true"></i><small>把提交日和真实课表放在一起，给试讲、录课和修改留出时间。遇到调课，先看调整方案，再决定是否改期。</small></button>
+<button data-skill="lesson" aria-pressed="true" aria-controls="workshot"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 4H5q-2 0-2 2v13q0 2 2 2h13q2 0 2-2v-6m-10 3-2 .5.5-3L19 3l2 2-10.5 10.5ZM16 6l2 2"/></svg><span>教学设计指导</span><i aria-hidden="true"></i><small>把一份教案拆成课堂提问、学生活动和收尾检验。对照课件与试讲记录，找到最值得重讲的一段。</small></button>
+<button data-skill="innovation" aria-pressed="false" aria-controls="workshot"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17v-1c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7v1ZM9 20h6m-4 2h2M12 17v-6m-2-2 2 2 2-2"/></svg><span>教学创新指导</span><i aria-hidden="true"></i><small>用匿名编号配对前后两次作答，分清缺测和进步。回到原页或视频时刻，核对报告中的每一项教学成效。</small></button>
+<button data-skill="review" aria-pressed="false" aria-controls="workshot"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5ZM14 3v6h5M8 14l3 3 5-5"/></svg><span>材料审核</span><i aria-hidden="true"></i><small>逐件核对匿名、版本与材料清单。发现同一组数据前后有出入，点回原处，改完再查。</small></button>
+<button data-skill="jury" aria-pressed="false" aria-controls="workshot"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3H3V6q0-2 2-2ZM7 9h10M7 13h6"/></svg><span>模拟评委</span><i aria-hidden="true"></i><small>学科专家、教学专家和竞赛评委接着上一答追问。回看原话，补上具体证据，再练一次同样的问题。</small></button>
+<button data-skill="support" aria-pressed="false" aria-controls="workshot"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h10q2 0 2 2v16l-7-4-7 4V5q0-2 2-2ZM9 8h6M9 12h4"/></svg><span>陪伴与记忆</span><i aria-hidden="true"></i><small>告诉小老师“周五午休有十分钟”。确认后她会记下这个习惯，下次说“接着上次”，就从一件小事开始。</small></button></div>
+  <div class="tourStage">
+   <p id="tourNote" aria-live="polite"></p>
+   <figure>
+    <button id="enlarge" aria-haspopup="dialog" aria-label="放大查看工作台截图">
+     <span class="mockbar" aria-hidden="true"><i></i><i></i><i></i></span>
+     <img id="workshot" src="assets/lesson.png" alt="教学设计指导工作台" width="1080" height="765" loading="lazy">
+     <span class="magnify"><svg class="ico" aria-hidden="true"><use href="#magnify"/></svg></span>
+    </button>
+    <figcaption><span id="caption" aria-live="polite">教学设计指导 · 示例课程</span>
+     <div><button id="prev" aria-label="上一项指导"><svg class="ico" aria-hidden="true"><use href="#right"/></svg></button><span id="count">4 / 8</span><button id="next" aria-label="下一项指导"><svg class="ico" aria-hidden="true"><use href="#right"/></svg></button></div>
+    </figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+<section id="try" class="block" aria-labelledby="tryTitle"><div class="wrap">
+ <div class="sectionTitle"><h2 id="tryTitle">在线体验</h2>
+ <p>选一场比赛，练习回答三次追问。<br>也可以试试小老师怎样记住你的备赛习惯。</p></div>
+ <div class="practicum">
+  <div class="fx-head">
+    <div role="tablist" aria-label="在线体验项目" class="fx-tabs">
+      <a href="#practice" id="practice" role="tab" aria-selected="true" aria-controls="fx-jury">模拟评委</a>
+      <a href="#continuity" id="continuity" role="tab" aria-selected="false" aria-controls="fx-memory" tabindex="-1">陪伴与记忆</a>
+    </div>
+    <p class="fx-fine">仅在本页演示，不上传或保存。请使用虚构或脱敏内容。</p>
+  </div>
+  <div role="tabpanel" id="fx-jury" aria-labelledby="practice" class="fx-body">
+    <div class="fx-brief">
+      <h3 id="fx-case">物理实验中的异常点</h3>
+      <p class="fx-intro">试答三问。第二、三位评委会根据你的回答追问，最后对照原答复盘。</p>
+      <label for="scenario">选择比赛和赛段</label>
+      <select id="scenario" name="scenario" autocomplete="off"></select>
+      <div aria-live="polite">
+        <p id="fx-summary"></p>
+        <details class="fx-today"><summary>这一轮可以先准备什么？</summary><p id="fx-today"></p></details>
+        <p class="fx-fine" id="fx-source"></p>
+      </div>
+    </div>
+    <div class="fx-desk">
+      <ol id="seats" aria-label="提问顺序"></ol>
+      <div id="exercise"></div>
+      <div id="past"></div>
+    </div>
+  </div>
+  <div role="tabpanel" id="fx-memory" aria-labelledby="continuity" hidden class="fx-body">
+    <div class="fx-brief">
+      <h3>下次，接着上次练。</h3>
+      <p>在《大学物理实验》的青教赛市赛准备中，试试改变午休时间和练习方向，看看小老师会怎样调整建议。</p>
+      <p class="fx-fine">桌面版会在你确认后记下这条习惯。临时说“今天只有十分钟”，只影响本次建议。</p>
+    </div>
+    <div class="fx-desk">
+      <div class="fx-sentence">
+        <label>每周五午休有 <select id="memoTime" name="memoTime" aria-label="午休可用时间" autocomplete="off"><option value="10">10 分钟</option><option value="25">25 分钟</option></select>，</label>
+        <label>想先练 <select id="memoTopic" name="memoTopic" aria-label="练习方向" autocomplete="off"><option value="lesson">课堂提问</option><option value="jury">口头反思</option></select>。</label>
+      </div>
+      <div class="fx-actions"><button id="memoSave" class="fx-primary">确认记住</button><button id="memoReset">重新体验</button></div>
+      <div class="fx-response" aria-live="polite" aria-atomic="true"><p id="memoState"></p><h3 id="memoNext"></h3></div>
+      <div class="fx-actions" id="memoActions" hidden><button id="memoChange">换个办法</button><button id="memoDone">已解决</button></div>
+      <details><summary>如果问小老师“我的作品能打几分？”</summary><p id="memoAnswer"></p></details>
+    </div>
+  </div>
+  <dialog id="fx-sure" aria-labelledby="fx-title" aria-describedby="fx-consequence">
+    <h3 id="fx-title">结束当前演练？</h3>
+    <p id="fx-consequence">切换后，本轮回答和未提交的草稿都会清空。</p>
+    <div class="fx-actions"><button id="stay" class="fx-primary" autofocus>保留本轮</button><button id="restart">清空并继续</button></div>
+  </dialog>
+</div>
+
+ <noscript>请启用浏览器的 JavaScript 使用在线体验。下方提供软件和 Skill 下载。</noscript>
+</div></section>
+<section id="downloads" class="wrap block" aria-labelledby="getTitle">
+ <div class="sectionTitle"><h2 id="getTitle">下载中心</h2><p>Mac 桌面版已包含全部 8 项指导。<br>想在其他工具里使用，可以单独下载 Skill。</p></div>
+ <article class="macRow">
+  <div class="macInfo"><img src="assets/seal.svg" width="64" height="64" alt="" loading="lazy">
+   <div><h3>小老师 Mac 版</h3>
+   <p>Apple 芯片 · macOS 14 及以上</p><p>含桌面小老师、个人工作台、备赛手册及离线说明书。</p></div>
+  </div>
+  <div class="getMac"><a class="btn primary" href="mac/xiaolaoshi-0.16.0-mac-arm64.zip" download><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载 Mac 版</a>
+  <span>0.16.0 · ZIP · 48.1 MB</span></div>
+ </article>
+ <p class="signnote">本地签名试用版，尚未通过 Apple 公证。安装前请查看<a href="#install">安装说明</a>。<a href="#verify">核对下载文件</a></p>
+ <div id="skills">
+  <div id="library" class="skillTitle"><h3>备赛 Skill</h3>
+   <a class="btn outline" href="files/all-skills.zip" download><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载全部 8 项<span>138 KB</span></a></div>
+  <div class="skillHint"><p>展开名称可查看提问示例，下载后保留文件夹结构。<a href="#useSkills">如何使用 Skill？</a></p>
+  <button type="button" id="expand" aria-expanded="false">展开全部示例</button></div>
+  <div class="library"><article class="skillRow" id="rules">
+  <details><summary><svg class="ico" aria-hidden="true"><use href="#fold"/></svg><b>赛事咨询</b><span>先查这一轮的资格、交件要求与评审流程。</span></summary>
+   <div class="sample"><blockquote>我要准备青教赛上海市赛。请按这份当届通知，列出报名前要交的材料，标清每条依据和还要向院系确认的问题。</blockquote>
+    <button type="button" data-copy><svg class="ico" aria-hidden="true"><use href="#dup"/></svg><span aria-live="polite">复制示例</span></button>
+    <div class="hash">SHA-256　<code>b491884db262e8d6426367bcf18cfc94a0a1948b068d7a02c3cc9e3c470c4cbd</code></div>
+   </div>
+  </details>
+  <div class="single"><span>21 KB</span><a download href="files/contest-rules.zip" aria-label="下载赛事咨询 Skill 压缩包"><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载</a></div>
+ </article>
+<article class="skillRow" id="diagnosis">
+  <details><summary><svg class="ico" aria-hidden="true"><use href="#fold"/></svg><b>参赛诊断</b><span>比较候选课程，判断适合的组别或赛道。</span></summary>
+   <div class="sample"><blockquote>我教两门本科课，一门课程体系成熟，一门有三年的改革记录。请一次问我一个问题，帮我比较哪门课更适合参赛。</blockquote>
+    <button type="button" data-copy><svg class="ico" aria-hidden="true"><use href="#dup"/></svg><span aria-live="polite">复制示例</span></button>
+    <div class="hash">SHA-256　<code>a7cd3aa0818ec37b1adb2eb575ea2e9d11943fd3a04b0ce188bf32d9e15b8d03</code></div>
+   </div>
+  </details>
+  <div class="single"><span>15 KB</span><a download href="files/contest-diagnosis.zip" aria-label="下载参赛诊断 Skill 压缩包"><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载</a></div>
+ </article>
+<article class="skillRow" id="plan">
+  <details><summary><svg class="ico" aria-hidden="true"><use href="#fold"/></svg><b>备赛规划</b><span>按课表和交件日倒排试讲、录课与修改。</span></summary>
+   <div class="sample"><blockquote>还有 4 周交件。我周三有真实课堂，周五下午能集中备课。请先列出一周内可以完成的工作，给试讲后的修改留出时间。</blockquote>
+    <button type="button" data-copy><svg class="ico" aria-hidden="true"><use href="#dup"/></svg><span aria-live="polite">复制示例</span></button>
+    <div class="hash">SHA-256　<code>0afdd7e6b32ab1adcdb8d869877d5bcb37b5efd8dceec1057b0454498537cd4b</code></div>
+   </div>
+  </details>
+  <div class="single"><span>15 KB</span><a download href="files/contest-plan.zip" aria-label="下载备赛规划 Skill 压缩包"><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载</a></div>
+ </article>
+<article class="skillRow" id="lesson">
+  <details><summary><svg class="ico" aria-hidden="true"><use href="#fold"/></svg><b>教学设计指导</b><span>选好教学节段，逐段打磨提问、板书和活动。</span></summary>
+   <div class="sample"><blockquote>学生能背出公式，却不会判断公式适用的条件。这一段我有 20 分钟，怎么用一个主问题引出观察、解释和迁移？请标出板书要留下的内容。</blockquote>
+    <button type="button" data-copy><svg class="ico" aria-hidden="true"><use href="#dup"/></svg><span aria-live="polite">复制示例</span></button>
+    <div class="hash">SHA-256　<code>cb83bf7e4b6b64def46885e375165704b1ac5385dabb37afe31c56c78612cf17</code></div>
+   </div>
+  </details>
+  <div class="single"><span>19 KB</span><a download href="files/contest-lesson.zip" aria-label="下载教学设计指导 Skill 压缩包"><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载</a></div>
+ </article>
+<article class="skillRow" id="innovation">
+  <details><summary><svg class="ico" aria-hidden="true"><use href="#fold"/></svg><b>教学创新指导</b><span>配对匿名成绩，回查证据，复盘教学改动。</span></summary>
+   <div class="sample"><blockquote>8 人中有 6 人完成两次测评，后测 4 人达标，课件却写了 75%。请帮我核对分母，列出要回查的段落、页码和录像时刻，再给一段能用于汇报的表述。</blockquote>
+    <button type="button" data-copy><svg class="ico" aria-hidden="true"><use href="#dup"/></svg><span aria-live="polite">复制示例</span></button>
+    <div class="hash">SHA-256　<code>b6a0eb19af6b42cb252fdc7df0903cfe57e1c4d95f2861064c856aa9e65ba0d3</code></div>
+   </div>
+  </details>
+  <div class="single"><span>23 KB</span><a download href="files/contest-innovation.zip" aria-label="下载教学创新指导 Skill 压缩包"><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载</a></div>
+ </article>
+<article class="skillRow" id="review">
+  <details><summary><svg class="ico" aria-hidden="true"><use href="#fold"/></svg><b>材料审核</b><span>逐份核对交件、匿名和证据，定位差异并复查。</span></summary>
+   <div class="sample"><blockquote>教创赛国赛网评，报告写后测达标 4/6，汇报第 8 页写 75%。请帮我核对样本、分母和出处，再列出换稿后要复查的位置。</blockquote>
+    <button type="button" data-copy><svg class="ico" aria-hidden="true"><use href="#dup"/></svg><span aria-live="polite">复制示例</span></button>
+    <div class="hash">SHA-256　<code>26e1b7ebb2955bbd75d2b1a675528ea3b7b62d2375398c89f0794a88a785d68e</code></div>
+   </div>
+  </details>
+  <div class="single"><span>15 KB</span><a download href="files/contest-review.zip" aria-label="下载材料审核 Skill 压缩包"><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载</a></div>
+ </article>
+<article class="skillRow" id="jury">
+  <details><summary><svg class="ico" aria-hidden="true"><use href="#fold"/></svg><b>模拟评委</b><span>三类专家接续追问，引用原答说明依据和改法。</span></summary>
+   <div class="sample"><blockquote>教创赛国赛，我想用平台访问量说明学习成效。请让学科、教学和竞赛三位专家各问一次，等我回答后再追问。最后引用原答指出一处需要补足的证据，给我一个可复练的改法。</blockquote>
+    <button type="button" data-copy><svg class="ico" aria-hidden="true"><use href="#dup"/></svg><span aria-live="polite">复制示例</span></button>
+    <div class="hash">SHA-256　<code>a85aeb9cc723cee302a672c7f60ca4f535a72ac06cb67658254bbea556ac6198</code></div>
+   </div>
+  </details>
+  <div class="single"><span>15 KB</span><a download href="files/contest-jury.zip" aria-label="下载模拟评委 Skill 压缩包"><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载</a></div>
+ </article>
+<article class="skillRow" id="support">
+  <details><summary><svg class="ico" aria-hidden="true"><use href="#fold"/></svg><b>陪伴与记忆</b><span>沿用经你确认的备赛习惯，接着上次练。</span></summary>
+   <div class="sample"><blockquote>每周五午休我有 10 分钟，想先练课堂提问。请先和我核对哪些内容适合记住，再建议这次可以做的一件事。如果我问作品能得几分，请帮我找可核对的证据和改法。</blockquote>
+    <button type="button" data-copy><svg class="ico" aria-hidden="true"><use href="#dup"/></svg><span aria-live="polite">复制示例</span></button>
+    <div class="hash">SHA-256　<code>ef0897fefebf5e632685dfe809ac4af4362d0911ba7ebcbd9906ac85fa6d39f9</code></div>
+   </div>
+  </details>
+  <div class="single"><span>15 KB</span><a download href="files/contest-support.zip" aria-label="下载陪伴与记忆 Skill 压缩包"><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载</a></div>
+ </article></div>
+ </div>
+</section>
+<section id="faq" class="block" aria-labelledby="guide"><div class="wrap helpGrid">
+ <div><h2 id="guide">使用指南</h2><p>第一次使用，从选择参赛课程开始。</p><a href="#tour">回看工作台 <svg class="ico" aria-hidden="true"><use href="#right"/></svg></a></div>
+ <div class="questions">
+  <details id="install"><summary>如何安装或更新小老师？<svg class="ico" aria-hidden="true"><use href="#fold"/></svg></summary>
+   <p>在 Apple 芯片的 Mac 上下载并解压 ZIP。如果已有旧版，先保存内容并退出小老师。把「复旦大学教师比赛参赛agent.app」放入“应用程序”或其他常用位置，双击启动。</p>
+   <p>本试用版只做了本地签名。若系统提示无法验证开发者，请核对下载来源和文件校验值，遵循所在单位的软件管理要求。Windows 和 Intel Mac 暂无桌面版，可先用本页体验。</p></details>
+  <details><summary>怎么开始第一份备赛计划？<svg class="ico" aria-hidden="true"><use href="#fold"/></svg></summary>
+   <p>单击桌面上的小老师，在工作台左上角选青教赛或教创赛，再选复旦校赛、上海市赛或国赛。填写课程，知道交件日期后再补上。点「保存计划」查看任务，选一项设置提醒。之后调整日期时，先看修改方案，确认后才会改动。</p>
+   <p>长按拖动小老师可换位置。关掉工作台，她会回到桌面。安装包中的《产品说明书》也能离线演示。</p></details>
+  <details id="useSkills"><summary>单独下载 Skill 后怎么用？<svg class="ico" aria-hidden="true"><use href="#fold"/></svg></summary>
+   <p>Skill 是按主题整理的指导说明和参考资料。解压后，把含有 <code>SKILL.md</code> 的完整文件夹导入支持 Skill 的工具，保留同目录下的参考文件。也可以直接阅读说明，复制上方示例，换成自己的比赛和课程。</p>
+   <p>单独的 Skill 包不含桌面程序、原版手册或模型服务。文件读取、提醒和长期记忆等能力取决于使用的工具。</p></details>
+  <details><summary>必须开通大模型服务吗？<svg class="ico" aria-hidden="true"><use href="#fold"/></svg></summary>
+   <p>不用。查手册、做计划、部分材料检查和模拟评委都支持本地使用。需要进一步对话时，可在桌面版「模型设置」中配置自己的 DeepSeek 密钥。第三方模型服务可能产生费用。</p></details>
+  <details><summary>课堂材料和备赛记忆保存在哪里？<svg class="ico" aria-hidden="true"><use href="#fold"/></svg></summary>
+   <p>官网用虚构示例演示，练习内容仅在当前页面内处理。桌面档案保存在当前 Mac 登录账户下，不跨设备同步。共用电脑时建议每位老师使用独立的系统账户。</p>
+   <p>开启在线模型后，对话和允许共享的上下文会发给模型服务。可以给单条记忆勾选「只在本机使用」。发送前请自行去除学生个人信息。删除已确认的记忆不会同时删除聊天记录。</p></details>
+  <details><summary>小老师会为作品估分吗？<svg class="ico" aria-hidden="true"><use href="#fold"/></svg></summary>
+   <p>她会指出具体回答里缺少的依据，建议接下来改哪一句，也可以解释评分标准。她不会替评委打分、排名或预测获奖。涉及报名、材料和赛程，请核对当届正式通知。</p></details>
+  <details id="verify"><summary>怎样核对下载文件？<svg class="ico" aria-hidden="true"><use href="#fold"/></svg></summary>
+   <p>在 Mac 终端输入 <code>shasum -a 256 </code> 并加一个空格，将下载的 ZIP 拖入窗口，按回车。将结果和这里的 SHA-256 对照。</p>
+   <p>Mac 版 0.16.0</p><code class="digest">211067e4b7ca4c5d203e0607a947a8a1139420484fef7d6b7f0fd38514d77a88</code>
+   <p><a href="mac/checksums.txt" download>下载全部 10 个文件的校验值</a>　<a href="files/catalog.json" download>Skill 清单（JSON）</a></p>
+  </details>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap tail">
+ <div><b>复旦大学教师比赛参赛 <span translate="no">Agent</span></b><p>教师个人交流项目，不代表学校官方发布。比赛要求以当届正式通知为准。</p></div>
+ <div><button data-share aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#share"/></svg>分享官网</button><a href="#top">回到顶部 <svg class="ico" aria-hidden="true"><use href="#right"/></svg></a></div>
+</div></footer>
+<dialog id="zoom" aria-label="放大查看工作台"><div class="zoomtop"><b id="picTitle"></b><button aria-label="关闭大图" data-close>关闭 <svg class="ico" aria-hidden="true"><use href="#x"/></svg></button></div>
+ <div class="zoomframe"><img alt="" width="1080" height="765" id="zoomPic"></div></dialog>
+<dialog id="shareSite" aria-labelledby="shareTitle">
+ <div class="zoomtop"><h2 id="shareTitle">分享小老师</h2><button data-close aria-label="关闭分享"><svg class="ico" aria-hidden="true"><use href="#x"/></svg></button></div>
+ <img id="qr" src="assets/address.svg" width="215" height="215" alt="扫码打开小老师官网" loading="lazy">
+ <p>扫码或复制链接，发给一起备赛的老师。</p>
+ <a id="address" href="https://luyi210.github.io/teaching-contest-skills/">https://luyi210.github.io/teaching-contest-skills/</a><button class="btn primary" id="copySite"><svg class="ico" aria-hidden="true"><use href="#dup"/></svg><span aria-live="polite">复制官网链接</span></button>
+</dialog>
 </body>
 </html>
