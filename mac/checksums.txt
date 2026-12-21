@@ -1,4 +1,5 @@
 f37e1e22c7db30310d39e232a4199bdf7fd69c9aceb1946fb9169419f6d2291f  mac/xiaolaoshi-0.16.0-mac-arm64.zip
+cc80c4b30e0640bc9f4412b06b6a190063c09935f62a95967c2755749953f9cc  XiaoLaoshi-0.16.0-Windows-x64.zip
 b491884db262e8d6426367bcf18cfc94a0a1948b068d7a02c3cc9e3c470c4cbd  files/contest-rules.zip
 a7cd3aa0818ec37b1adb2eb575ea2e9d11943fd3a04b0ce188bf32d9e15b8d03  files/contest-diagnosis.zip
 0afdd7e6b32ab1adcdb8d869877d5bcb37b5efd8dceec1057b0454498537cd4b  files/contest-plan.zip

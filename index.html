@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="小老师是面向青教赛和教创赛参赛教师的桌面备赛助手。在这里了解个人工作台、体验模拟评委、下载 Mac 试用版和 8 项备赛 Skill。">
+<meta name="description" content="小老师是面向青教赛和教创赛参赛教师的桌面备赛助手。在这里了解个人工作台、体验模拟评委、下载 Windows 和 Mac 试用版及 8 项备赛 Skill。">
 <meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
 <link rel="canonical" href="https://luyi210.github.io/teaching-contest-skills/">
 <meta property="og:title" content="小老师｜教师教学比赛备赛助手">
-<meta property="og:description" content="准备青教赛、教创赛。体验模拟评委，下载 Mac 版与八项备赛 Skill。">
+<meta property="og:description" content="准备青教赛、教创赛。体验模拟评委，下载 Windows 版、Mac 版与八项备赛 Skill。">
 <meta property="og:url" content="https://luyi210.github.io/teaching-contest-skills/">
 <meta property="og:image" content="https://luyi210.github.io/teaching-contest-skills/assets/teacher.png">
 <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
@@ -26,6 +27,7 @@
  <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5zm-9 5v10l9 5 9-5V7M12 12v10M7.5 4.5l9 5v4"/></symbol>
  <symbol id="dup" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
  <symbol id="mac" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="1.5"/><path d="M2 20h20M10 7h4"/></symbol>
+ <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></symbol>
  <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
  <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
  <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></symbol>
@@ -117,11 +119,15 @@
    <h1 id="title">备赛路上，<br>有位小老师<span>。</span></h1>
    <p>陪你准备青教赛和教创赛。<br>读懂通知，安排磨课，练习回应评委的追问。</p>
    <div class="heroactions">
-    <a class="btn primary" href="mac/xiaolaoshi-0.16.0-mac-arm64.zip" download><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载 Mac 版</a>
-    <a class="btn outline" href="files/all-skills.zip" download><svg class="ico" aria-hidden="true"><use href="#box"/></svg>下载 8 项 Skill</a>
+    <div><a class="btn primary" href="https://github.com/Luyi210/teaching-contest-skills/releases/download/windows-v0.16.0/XiaoLaoshi-0.16.0-Windows-x64.zip" rel="noopener noreferrer" aria-describedby="winPlatform"><svg class="ico" aria-hidden="true"><use href="#win"/></svg>下载 Windows 版</a>
+     <span id="winPlatform">Windows 10/11 x64</span></div>
+    <div><a class="btn outline" href="mac/xiaolaoshi-0.16.0-mac-arm64.zip" download aria-describedby="macPlatform"><svg class="ico" aria-hidden="true"><use href="#mac"/></svg>下载 Mac 版</a>
+     <span id="macPlatform">Apple 芯片 · macOS 14+</span></div>
    </div>
-   <p class="version">试用版 0.16.0　适用于 Apple 芯片 Mac，macOS 14 及以上</p>
-   <a class="trial" href="#practice"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path fill="currentColor" stroke="none" d="m10 7.7 6.5 4.3-6.5 4.3z"/></svg>先试一轮模拟评委</a>
+   <div class="shortcuts">
+    <a class="trial" href="#practice"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path fill="currentColor" stroke="none" d="m10 7.7 6.5 4.3-6.5 4.3z"/></svg>先试一轮模拟评委</a>
+    <a class="trial" href="files/all-skills.zip" download><svg class="ico" aria-hidden="true"><use href="#box"/></svg>下载 8 项 Skill</a>
+   </div>
   </div>
   <button id="pet" type="button" aria-label="点小老师，换一条备赛建议">
    <span class="shadow"></span>
@@ -215,16 +221,28 @@
  <noscript>请启用浏览器的 JavaScript 使用在线体验。下方提供软件和 Skill 下载。</noscript>
 </div></section>
 <section id="downloads" class="wrap block" aria-labelledby="getTitle">
- <div class="sectionTitle"><h2 id="getTitle">下载中心</h2><p>Mac 桌面版已包含全部 8 项指导。<br>想在其他工具里使用，可以单独下载 Skill。</p></div>
- <article class="macRow">
-  <div class="macInfo"><img src="assets/seal.svg" width="64" height="64" alt="" loading="lazy">
-   <div><h3>小老师 Mac 版</h3>
-   <p>Apple 芯片 · macOS 14 及以上</p><p>含桌面小老师、个人工作台、备赛手册及离线说明书。</p></div>
-  </div>
-  <div class="getMac"><a class="btn primary" href="mac/xiaolaoshi-0.16.0-mac-arm64.zip" download><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载 Mac 版</a>
-  <span>0.16.0 · ZIP · 48.1 MB</span></div>
- </article>
- <p class="signnote">本地签名试用版，尚未通过 Apple 公证。安装前请查看<a href="#install">安装说明</a>。<a href="#verify">核对下载文件</a></p>
+ <div class="sectionTitle"><h2 id="getTitle">下载中心</h2><p>两款桌面版都含个人工作台、备赛手册和 8 项指导。<br>想在其他工具里使用，可以单独下载 Skill。</p></div>
+ <div class="editions">
+  <article class="appRow" id="windows">
+   <div class="appInfo"><svg class="ico" aria-hidden="true"><use href="#win"/></svg>
+    <div><h3>小老师 Windows 版</h3>
+    <p>Windows 10 / 11 · x64（Intel 或 AMD）</p>
+    <p>免安装。选择「全部解压」后，双击 <b translate="no">XiaoLaoshi.exe</b>。此版本没有数字签名。</p></div>
+   </div>
+   <div class="getApp"><a class="btn primary" href="https://github.com/Luyi210/teaching-contest-skills/releases/download/windows-v0.16.0/XiaoLaoshi-0.16.0-Windows-x64.zip" rel="noopener noreferrer" aria-describedby="winSize"><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载 Windows 版</a>
+   <span id="winSize">0.16.0 · ZIP · 229.4 MB</span></div>
+  </article>
+  <article class="appRow" id="macos">
+   <div class="appInfo"><svg class="ico" aria-hidden="true"><use href="#mac"/></svg>
+    <div><h3>小老师 Mac 版</h3>
+    <p>Apple 芯片 · macOS 14 及以上</p>
+    <p>解压后，将应用拖入「应用程序」。此版本已在本地签名，尚未经 Apple 公证。</p></div>
+   </div>
+   <div class="getApp"><a class="btn primary" href="mac/xiaolaoshi-0.16.0-mac-arm64.zip" download aria-describedby="macSize"><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载 Mac 版</a>
+   <span id="macSize">0.16.0 · ZIP · 48.1 MB</span></div>
+  </article>
+ </div>
+ <p class="signnote">以上均为试用版。Windows 便携包由 GitHub Releases 提供。<a href="#install">安装与更新说明</a>　<a href="#verify">核对下载文件</a></p>
  <div id="skills">
   <div id="library" class="skillTitle"><h3>备赛 Skill</h3>
    <a class="btn outline" href="files/all-skills.zip" download><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载全部 8 项<span>138 KB</span></a></div>
@@ -308,8 +326,12 @@
  <div><h2 id="guide">使用指南</h2><p>第一次使用，从选择参赛课程开始。</p><a href="#tour">回看工作台 <svg class="ico" aria-hidden="true"><use href="#right"/></svg></a></div>
  <div class="questions">
   <details id="install"><summary>如何安装或更新小老师？<svg class="ico" aria-hidden="true"><use href="#fold"/></svg></summary>
-   <p>在 Apple 芯片的 Mac 上下载并解压 ZIP。如果已有旧版，先保存内容并退出小老师。把「复旦大学教师比赛参赛agent.app」放入“应用程序”或其他常用位置，双击启动。</p>
-   <p>本试用版只做了本地签名。若系统提示无法验证开发者，请核对下载来源和文件校验值，遵循所在单位的软件管理要求。Windows 和 Intel Mac 暂无桌面版，可先用本页体验。</p></details>
+   <p>更新前，先保存内容并退出小老师。若系统提示无法验证开发者，请核对下载来源和<a href="#verify">文件校验值</a>，遵循所在单位的软件管理要求。</p>
+   <p><b>Windows 10 / 11 x64</b>　右键点击 ZIP，选择「全部解压」，在解压后的文件夹里双击 <code translate="no">XiaoLaoshi.exe</code>。请保留同一文件夹里的全部文件。更新时将新版解压到新文件夹。单击任务栏右下角的托盘图标可打开工作台，右键可退出小老师。此版本没有数字签名。</p>
+   <p><b>Apple 芯片 Mac</b>　需要 macOS 14 或以上版本。解压 ZIP，把「复旦大学教师比赛参赛agent.app」放入「应用程序」或其他常用位置，双击启动。此版本仅在本地签名，尚未经 Apple 公证。</p>
+   <p>如果电脑不符合以上要求，也可以用本页的<a href="#try">在线体验</a>练习答辩。</p></details>
+  <details><summary>在 Windows 上怎样读取扫描件和试讲视频？<svg class="ico" aria-hidden="true"><use href="#fold"/></svg></summary>
+   <p>扫描件的文字识别取决于电脑上安装的 OCR 语言包。识别不到中文时，可先检查中文语言包，或改用可以直接选中文字的 PDF。试讲视频建议使用 MP4 格式，视频编码选 H.264，音频编码选 AAC。</p></details>
   <details><summary>怎么开始第一份备赛计划？<svg class="ico" aria-hidden="true"><use href="#fold"/></svg></summary>
    <p>单击桌面上的小老师，在工作台左上角选青教赛或教创赛，再选复旦校赛、上海市赛或国赛。填写课程，知道交件日期后再补上。点「保存计划」查看任务，选一项设置提醒。之后调整日期时，先看修改方案，确认后才会改动。</p>
    <p>长按拖动小老师可换位置。关掉工作台，她会回到桌面。安装包中的《产品说明书》也能离线演示。</p></details>
@@ -319,14 +341,17 @@
   <details><summary>必须开通大模型服务吗？<svg class="ico" aria-hidden="true"><use href="#fold"/></svg></summary>
    <p>不用。查手册、做计划、部分材料检查和模拟评委都支持本地使用。需要进一步对话时，可在桌面版「模型设置」中配置自己的 DeepSeek 密钥。第三方模型服务可能产生费用。</p></details>
   <details><summary>课堂材料和备赛记忆保存在哪里？<svg class="ico" aria-hidden="true"><use href="#fold"/></svg></summary>
-   <p>官网用虚构示例演示，练习内容仅在当前页面内处理。桌面档案保存在当前 Mac 登录账户下，不跨设备同步。共用电脑时建议每位老师使用独立的系统账户。</p>
+   <p>官网用虚构示例演示，练习内容仅在当前页面内处理。Windows 和 Mac 版都把备赛档案保存在当前电脑的登录账户下，不跨设备同步。共用电脑时建议每位老师使用独立的系统账户。</p>
    <p>开启在线模型后，对话和允许共享的上下文会发给模型服务。可以给单条记忆勾选「只在本机使用」。发送前请自行去除学生个人信息。删除已确认的记忆不会同时删除聊天记录。</p></details>
   <details><summary>小老师会为作品估分吗？<svg class="ico" aria-hidden="true"><use href="#fold"/></svg></summary>
    <p>她会指出具体回答里缺少的依据，建议接下来改哪一句，也可以解释评分标准。她不会替评委打分、排名或预测获奖。涉及报名、材料和赛程，请核对当届正式通知。</p></details>
   <details id="verify"><summary>怎样核对下载文件？<svg class="ico" aria-hidden="true"><use href="#fold"/></svg></summary>
-   <p>在 Mac 终端输入 <code>shasum -a 256 </code> 并加一个空格，将下载的 ZIP 拖入窗口，按回车。将结果和这里的 SHA-256 对照。</p>
-   <p>Mac 版 0.16.0</p><code class="digest">f37e1e22c7db30310d39e232a4199bdf7fd69c9aceb1946fb9169419f6d2291f</code>
-   <p><a href="mac/checksums.txt" download>下载全部 10 个文件的校验值</a>　<a href="files/catalog.json" download>Skill 清单（JSON）</a></p>
+   <p>解压前，先计算 ZIP 文件的 SHA-256。请完整核对下方对应版本的结果，大小写可以忽略。若不一致，请不要打开该文件。</p>
+   <p>在 Windows 上，打开 ZIP 所在的文件夹，在地址栏输入 <code translate="no">powershell</code> 并按回车。运行 <code translate="no">Get-FileHash -Algorithm SHA256 -LiteralPath '.\XiaoLaoshi-0.16.0-Windows-x64.zip'</code>。若下载时改过文件名，请同步修改命令中的文件名。</p>
+   <p>Windows 版 0.16.0</p><code id="winDigest" class="digest" translate="no">cc80c4b30e0640bc9f4412b06b6a190063c09935f62a95967c2755749953f9cc</code>
+   <p>在 Mac 终端输入 <code translate="no">shasum -a 256</code> 并加一个空格，将下载的 ZIP 拖入窗口，按回车。</p>
+   <p>Mac 版 0.16.0</p><code id="macDigest" class="digest" translate="no">f37e1e22c7db30310d39e232a4199bdf7fd69c9aceb1946fb9169419f6d2291f</code>
+   <p><a href="mac/checksums.txt" download>下载全部 11 个文件的校验值</a>　<a href="files/catalog.json" download>Skill 清单（JSON）</a></p>
   </details>
  </div>
 </div></section>
