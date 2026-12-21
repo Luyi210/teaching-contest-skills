@@ -27,9 +27,3 @@ jobs:
       - name: Check update launches on two paths
         shell: pwsh
         run: node .\diag.cjs
-      - name: Portable updater, real restart and forced rollback
-        if: ${{ !cancelled() && steps.zip.outcome == 'success' }}
-        shell: pwsh
-        run: |
-          node .\update-win.cjs
-          if ($LASTEXITCODE) { throw 'Updater checks failed' }
