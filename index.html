@@ -119,9 +119,9 @@
    <h1 id="title">备赛路上，<br>一起磨好课<span>。</span></h1>
    <p>陪你准备青教赛和教创赛。<br>读懂通知，安排磨课，练习回应评委的追问。</p>
    <div class="heroactions">
-    <div><a class="btn primary" href="https://github.com/Luyi210/teaching-contest-skills/releases/download/windows-v0.17.0/XiaoLaoshi-0.17.0-Windows-x64.zip" rel="noopener noreferrer" aria-describedby="winPlatform"><svg class="ico" aria-hidden="true"><use href="#win"/></svg>下载 Windows 版</a>
+    <div><a class="btn primary" href="https://github.com/Luyi210/teaching-contest-skills/releases/download/windows-v0.18.0/XiaoLaoshi-0.18.0-Windows-x64.zip" rel="noopener noreferrer" aria-describedby="winPlatform"><svg class="ico" aria-hidden="true"><use href="#win"/></svg>下载 Windows 版</a>
      <span id="winPlatform">Windows 10/11 x64</span></div>
-    <div><a class="btn outline" href="mac/xiaolaoshi-0.17.0-mac-arm64.zip" download aria-describedby="macPlatform"><svg class="ico" aria-hidden="true"><use href="#mac"/></svg>下载 Mac 版</a>
+    <div><a class="btn outline" href="mac/xiaolaoshi-0.18.0-mac-arm64.zip" download aria-describedby="macPlatform"><svg class="ico" aria-hidden="true"><use href="#mac"/></svg>下载 Mac 版</a>
      <span id="macPlatform">Apple 芯片 · macOS 14+</span></div>
    </div>
    <div class="shortcuts">
@@ -221,7 +221,7 @@
  <noscript>请启用浏览器的 JavaScript 使用在线体验。下方提供软件和 Skill 下载。</noscript>
 </div></section>
 <section id="downloads" class="wrap block" aria-labelledby="getTitle">
- <div class="sectionTitle"><h2 id="getTitle">下载中心</h2><p>两款桌面版都含个人工作台、备赛手册和 8 项指导。<br>想在其他工具里使用，可以单独下载 Skill。</p></div>
+ <div class="sectionTitle"><h2 id="getTitle">下载中心</h2><p>Windows 和 Mac 版启动时都会检查更新。<br>已安装 0.17.0 或更早版本？请在这里升级一次。</p></div>
  <div class="editions">
   <article class="appRow" id="windows">
    <div class="appInfo"><svg class="ico" aria-hidden="true"><use href="#win"/></svg>
@@ -229,8 +229,8 @@
     <p>Windows 10 / 11 · x64（Intel 或 AMD）</p>
     <p>免安装。选择「全部解压」后，双击 <b translate="no">XiaoLaoshi.exe</b>。此版本没有数字签名。</p></div>
    </div>
-   <div class="getApp"><a class="btn primary" href="https://github.com/Luyi210/teaching-contest-skills/releases/download/windows-v0.17.0/XiaoLaoshi-0.17.0-Windows-x64.zip" rel="noopener noreferrer" aria-describedby="winSize"><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载 Windows 版</a>
-   <span id="winSize">0.17.0 · ZIP · 231.0 MB</span></div>
+   <div class="getApp"><a class="btn primary" href="https://github.com/Luyi210/teaching-contest-skills/releases/download/windows-v0.18.0/XiaoLaoshi-0.18.0-Windows-x64.zip" rel="noopener noreferrer" aria-describedby="winSize"><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载 Windows 版</a>
+   <span id="winSize">0.18.0 · ZIP · 231.2 MB</span></div>
   </article>
   <article class="appRow" id="macos">
    <div class="appInfo"><svg class="ico" aria-hidden="true"><use href="#mac"/></svg>
@@ -238,8 +238,8 @@
     <p>Apple 芯片 · macOS 14 及以上</p>
     <p>解压后，将应用拖入「应用程序」。此版本已在本地签名，尚未经 Apple 公证。</p></div>
    </div>
-   <div class="getApp"><a class="btn primary" href="mac/xiaolaoshi-0.17.0-mac-arm64.zip" download aria-describedby="macSize"><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载 Mac 版</a>
-   <span id="macSize">0.17.0 · ZIP · 49.9 MB</span></div>
+   <div class="getApp"><a class="btn primary" href="mac/xiaolaoshi-0.18.0-mac-arm64.zip" download aria-describedby="macSize"><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载 Mac 版</a>
+   <span id="macSize">0.18.0 · ZIP · 50.1 MB</span></div>
   </article>
  </div>
  <p class="signnote">以上均为试用版。Windows 便携包由 GitHub Releases 提供。<a href="#install">安装与更新说明</a>　<a href="#verify">核对下载文件</a></p>
@@ -326,8 +326,9 @@
  <div><h2 id="guide">使用指南</h2><p>第一次使用，从选择参赛课程开始。</p><a href="#tour">回看工作台 <svg class="ico" aria-hidden="true"><use href="#right"/></svg></a></div>
  <div class="questions">
   <details id="install"><summary>如何安装或更新桌面版？<svg class="ico" aria-hidden="true"><use href="#fold"/></svg></summary>
-   <p>更新前，先保存内容并退出助手。若系统提示无法验证开发者，请核对下载来源和<a href="#verify">文件校验值</a>，遵循所在单位的软件管理要求。</p>
-   <p><b>Windows 10 / 11 x64</b>　右键点击 ZIP，选择「全部解压」，在解压后的文件夹里双击 <code translate="no">XiaoLaoshi.exe</code>。请保留同一文件夹里的全部文件。更新时将新版解压到新文件夹。单击任务栏右下角的托盘图标可打开工作台，右键可退出助手。此版本没有数字签名。</p>
+   <p><b>从 0.18.0 开始</b>　助手启动时会检查新版本。保存草稿后，按提示更新并重启，也可以选「稍后」。想主动检查，点工作台左上角的双标识，选择「检查软件更新」。检查时不会发送个人档案、课堂文件或模型密钥。</p>
+   <p><b>首次安装或从旧版升级</b>　先保存并退出旧版，再下载上方对应的安装包。请把软件放在自己有写入权限的文件夹里，个人备赛记录保存在当前账户下。若系统提示无法验证开发者，请核对下载来源和<a href="#verify">文件校验值</a>，遵循所在单位的软件管理要求。</p>
+   <p><b>Windows 10 / 11 x64</b>　右键点击 ZIP，选择「全部解压」，在解压后的文件夹里双击 <code translate="no">XiaoLaoshi.exe</code>。请保留完整的 <code>XiaoLaoshi</code> 文件夹，建议预留 1.5 GB 空间。若单位限制 Windows PowerShell，可按以上步骤手动更新。单击任务栏右下角的托盘图标可打开工作台，右键可退出助手。此版本没有数字签名。</p>
    <p><b>Apple 芯片 Mac</b>　需要 macOS 14 或以上版本。解压 ZIP，把「教学比赛备赛助手.app」放入「应用程序」或其他常用位置，双击启动。此版本仅在本地签名，尚未经 Apple 公证。</p>
    <p>如果电脑不符合以上要求，也可以用本页的<a href="#try">在线体验</a>练习答辩。</p></details>
   <details><summary>在 Windows 上怎样读取扫描件和试讲视频？<svg class="ico" aria-hidden="true"><use href="#fold"/></svg></summary>
@@ -347,10 +348,10 @@
    <p>她会指出具体回答里缺少的依据，建议接下来改哪一句，也可以解释评分标准。她不会替评委打分、排名或预测获奖。涉及报名、材料和赛程，请核对当届正式通知。</p></details>
   <details id="verify"><summary>怎样核对下载文件？<svg class="ico" aria-hidden="true"><use href="#fold"/></svg></summary>
    <p>解压前，先计算 ZIP 文件的 SHA-256。请完整核对下方对应版本的结果，大小写可以忽略。若不一致，请不要打开该文件。</p>
-   <p>在 Windows 上，打开 ZIP 所在的文件夹，在地址栏输入 <code translate="no">powershell</code> 并按回车。运行 <code translate="no">Get-FileHash -Algorithm SHA256 -LiteralPath '.\XiaoLaoshi-0.17.0-Windows-x64.zip'</code>。若下载时改过文件名，请同步修改命令中的文件名。</p>
-   <p>Windows 版 0.17.0</p><code id="winDigest" class="digest" translate="no">012036dcd296e706411611c99416337b3df2ba23e19438d0b846c991364613da</code>
+   <p>在 Windows 上，打开 ZIP 所在的文件夹，在地址栏输入 <code translate="no">powershell</code> 并按回车。运行 <code translate="no">Get-FileHash -Algorithm SHA256 -LiteralPath '.\XiaoLaoshi-0.18.0-Windows-x64.zip'</code>。若下载时改过文件名，请同步修改命令中的文件名。</p>
+   <p>Windows 版 0.18.0</p><code id="winDigest" class="digest" translate="no">20488948ddd9c36a7d1eb3e405f8f7cd8d24998ac7b37d805b066a097660fb86</code>
    <p>在 Mac 终端输入 <code translate="no">shasum -a 256</code> 并加一个空格，将下载的 ZIP 拖入窗口，按回车。</p>
-   <p>Mac 版 0.17.0</p><code id="macDigest" class="digest" translate="no">6b7e0c08a84ca4dea64922e086b0f978ac59a4ed90ba10d49e966e13edd50bb5</code>
+   <p>Mac 版 0.18.0</p><code id="macDigest" class="digest" translate="no">92403496d70df212b0fac60b000e28650ccd4f5f87832cb6995624133d4f833f</code>
    <p><a href="mac/checksums.txt" download>下载全部 11 个文件的校验值</a>　<a href="files/catalog.json" download>Skill 清单（JSON）</a></p>
   </details>
  </div>

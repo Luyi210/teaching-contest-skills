@@ -130,8 +130,8 @@ details[open]>summary>.ico{transform:rotate(180deg)}
 .questions code{overflow-wrap:anywhere}
 .digest{display:block;margin:-8px 0 18px;font-size:14px}
 .tail{padding:34px 0;gap:20px;justify-content:space-between;font-size:14px}
-.institutions{display:flex;align-items:center;gap:20px;flex:none}
-.institutions img:first-child{width:88px}
+.institutions{display:flex;flex-direction:column;align-items:center;gap:12px;flex:none}
+.institutions img:first-child{width:72px}
 .institutions img:last-child{width:123px}
 .tailCopy{margin-right:auto}
 .tail b{font-size:16px}.tail p{color:var(--mute);margin-top:5px}
@@ -337,26 +337,25 @@ dialog::backdrop{background:#08213db0}
 }
 .practicum .fx-today{margin-top:10px}.practicum .fx-today summary{font-size:15px;color:var(--fx-link);padding:10px 0;line-height:1.6}.practicum .fx-today p{margin-top:0;font-size:15px}.practicum .fx-brief #fx-source{margin-top:8px}
 
-/* The compact masthead displays the book symbol, using the unchanged 371 × 384
-   centre lockup. Its symbol occupies the first 343 × 290 pixels. */
-.brand{--seal:44px;display:inline-flex;align-items:center;gap:10px;min-height:44px;white-space:nowrap;margin-right:auto;flex:none}
-.brand .fudanSeal{width:var(--seal);height:var(--seal)}
-.brand .centerMark{display:block;overflow:hidden;width:calc(var(--seal)*1.065);aspect-ratio:343/291}
-.brand .centerMark img{max-width:none;width:108.164%;height:auto}
-.brand b{font:800 24px/1.35 var(--type,var(--bold));letter-spacing:.025em;margin-left:5px;padding-left:16px;border-left:1px solid #b5c6d1}
+/* Same two-row lockup on the website and the bundled manual. Only the book
+   occupies rows 0–290 of the full 371 × 384 centre artwork. */
+.brand{--seal:30px;display:inline-grid;grid-template-columns:max-content auto;grid-template-rows:auto auto;column-gap:15px;row-gap:4px;align-items:center;justify-items:center;align-content:center;min-height:44px;white-space:nowrap;margin-right:auto;flex:none}
+.brand .fudanSeal{grid-area:1/1;width:var(--seal);height:var(--seal)}
+.brand .centerMark{grid-area:2/1;display:block;overflow:hidden;width:calc(var(--seal)*1.065);aspect-ratio:343/291}
+.brand .centerMark img{display:block;max-width:none;width:108.164%;height:auto}
+.brand b{grid-area:1/2/3/3;font:800 24px/1.35 var(--type,var(--bold));letter-spacing:.025em;padding-left:16px;border-left:1px solid #b5c6d1}
 @media(max-width:1100px){
- .brand{--seal:40px;gap:9px}
- .brand b{font-size:21px;padding-left:12px;margin-left:3px}
+ .brand{--seal:28px;column-gap:12px}
+ .brand b{font-size:21px;padding-left:12px}
 }
 @media(max-width:720px){
- .brand{--seal:36px;gap:7px}
- .brand b{font-size:20px;padding-left:10px;margin-left:2px}
+ .brand{--seal:26px;column-gap:10px}
+ .brand b{font-size:20px;padding-left:10px}
 }
 @media(max-width:450px){
- .brand{--seal:32px;gap:6px}
- .brand b{font-size:clamp(16px,4.75vw,19px);padding-left:8px;margin-left:2px;letter-spacing:.005em}
+ .brand{column-gap:8px}
+ .brand b{font-size:clamp(16px,4.75vw,19px);padding-left:8px;letter-spacing:.005em}
 }
 @media(max-width:365px){
- .brand{--seal:28px;gap:4px}
- .brand b{font-size:15px;padding-left:6px;margin-left:2px;letter-spacing:0}
+ .brand b{font-size:15px;letter-spacing:0}
 }
