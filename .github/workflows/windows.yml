@@ -22,8 +22,73 @@ jobs:
           if ($LASTEXITCODE) { throw 'ZIP download failed' }
           $digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash
           Write-Output "SHA-256 $digest"
-          if ($digest -ne '118c8778a7ddd7cd75dc865fbaccfa6d622db036ca1883be618e98e7791e74f2') { throw 'Release mismatch' }
+          if ($digest -ne '20488948ddd9c36a7d1eb3e405f8f7cd8d24998ac7b37d805b066a097660fb86') { throw 'Release mismatch' }
           Expand-Archive -LiteralPath $archive -DestinationPath "$env:RUNNER_TEMP\备赛 测试"
-      - name: Check update launches on two paths
+      - name: Portable updater, real restart and forced rollback
+        if: ${{ !cancelled() && steps.zip.outcome == 'success' }}
         shell: pwsh
-        run: node .\diag.cjs
+        run: |
+          node .\update-win.cjs
+          if ($LASTEXITCODE) { throw 'Updater checks failed' }
+      - name: Start unchanged executable from an extracted Chinese path
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = "$env:RUNNER_TEMP\备赛 测试\XiaoLaoshi\XiaoLaoshi.exe"
+          Write-Output ((Get-Item -LiteralPath $exe).VersionInfo | Select-Object FileVersion,ProductName,FileDescription | Format-List | Out-String)
+          $p = Start-Process -FilePath $exe -ArgumentList '--workbench' -PassThru
+          try {
+            for ($n=0; $n -lt 35; $n++) {
+              Start-Sleep -Milliseconds 800
+              $p.Refresh()
+              if ($p.HasExited) { throw 'Unexpected app exit' }
+              if ($p.MainWindowHandle -ne 0 -and $p.Responding -and $p.MainWindowTitle) { break }
+            }
+            Write-Output "Main window title $($p.MainWindowTitle)"
+            if ($p.MainWindowHandle -eq 0 -or !$p.Responding -or $p.MainWindowTitle -match 'Error|错误') { throw 'No responsive workbench' }
+          } finally {
+            if (!$p.HasExited) { $p.Kill($true); $p.WaitForExit() }
+          }
+      - name: Isolated workbench, handbook, local data and Windows credentials
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $folder = "$env:RUNNER_TEMP\备赛 测试\XiaoLaoshi"
+          $app = "$folder\resources\app"
+          $pkg = Get-Content "$app\package.json" -Raw | ConvertFrom-Json
+          if ($pkg.main -ne 'main.cjs') { throw 'Unexpected app entry' }
+          Copy-Item .\smoke.cjs "$app\smoke.cjs"
+          $pkg.main = 'smoke.cjs'
+          $pkg | ConvertTo-Json -Depth 10 | Set-Content "$app\package.json" -Encoding utf8NoBOM
+          $env:CHECK_DIR = "$env:RUNNER_TEMP\临时 验收"
+          New-Item -ItemType Directory $env:CHECK_DIR | Out-Null
+          New-Item -ItemType File "$env:CHECK_DIR\isolated.flag" | Out-Null
+          foreach ($pass in @('save','restore')) {
+            $env:CHECK_PASS = $pass
+            $p = Start-Process -FilePath "$folder\XiaoLaoshi.exe" -PassThru
+            if (!$p.WaitForExit(68000)) { $p.Kill($true); throw 'timeout' }
+            $lines = Get-Content "$env:CHECK_DIR\$pass.log"
+            Write-Output $lines
+            if ($p.ExitCode -ne 0 -or !($lines -contains "PASS $pass")) { throw "Failed $pass" }
+          }
+      - name: Test Office formats, PDF, desktop pet and synthetic recordings
+        if: ${{ !cancelled() && steps.zip.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $folder = "$env:RUNNER_TEMP\备赛 测试\XiaoLaoshi"
+          $app = "$folder\resources\app"
+          Copy-Item .\cases "$app\cases" -Recurse
+          $env:WIN_VIDEO_FIXTURES = "$env:GITHUB_WORKSPACE\fixtures"
+          $problems = @()
+          foreach ($suite in @('readers','pet-electron','video')) {
+            $pkg = Get-Content "$app\package.json" -Raw | ConvertFrom-Json
+            $pkg.main = "cases/$suite.cjs"
+            $pkg | ConvertTo-Json -Depth 10 | Set-Content "$app\package.json" -Encoding utf8NoBOM
+            $env:TEST_LOG = "$env:RUNNER_TEMP\$suite.log"
+            $p = Start-Process -FilePath "$folder\XiaoLaoshi.exe" -PassThru
+            if (!$p.WaitForExit(95000)) { $p.Kill($true); Write-Output "$suite timeout"; $problems += $suite }
+            if (Test-Path $env:TEST_LOG) { Get-Content $env:TEST_LOG }
+            if ($p.ExitCode -ne 0 -or !(Test-Path $env:TEST_LOG)) { $problems += $suite }
+          }
+          if ($problems) { throw "Failed suites $problems" }
