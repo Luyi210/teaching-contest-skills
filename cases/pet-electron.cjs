@@ -36,7 +36,15 @@ app.whenReady().then(async()=>{
  const current=()=>web.executeJavaScript("Number(document.querySelector('#pet img').dataset.pose)");
  const prefs=()=>JSON.parse(fs.readFileSync(path.join(scratch,'pet.json'),'utf8'));
  const reduced=await web.executeJavaScript('matchMedia("(prefers-reduced-motion:reduce)").matches');
- if(!reduced){
+ // Headless Windows workers start in reduced-motion mode. Exercise the same
+ // preference change event as the isolated renderer without altering OS settings.
+ if(reduced){
+  assert.equal(await current(),0);
+  assert.equal(controller.walkNow(),false);
+  web.ipc.emit('reduce',{senderFrame:web.mainFrame},false);
+  controller.play(4)
+ }
+ {
   await until(async()=>await current()===4,'wave missing');
   controller.play(1);await until(async()=>await current()===1,'blink missing');
   for(const n of [2,3,5,6,7,8,9,10]){
@@ -52,8 +60,12 @@ app.whenReady().then(async()=>{
   assert(stepped<origin.x-128);
   assert(controller.walkNow());await until(async()=>await current()===12,'reverse missing');
   controller.play(1);
- }else assert.equal(await current(),0);
- console.log('PASS isolated renderer, gestures and both walk directions; reduced motion',reduced);
+ }
+ web.ipc.emit('reduce',{senderFrame:web.mainFrame},true);
+ await until(async()=>await current()===0,'static pose missing');
+ assert.equal(controller.walkNow(),false);
+ web.ipc.emit('reduce',{senderFrame:web.mainFrame},reduced);
+ console.log('PASS isolated renderer, 10 gestures, both walk directions, static pose and reduced-motion change');
  const base=screen.getPrimaryDisplay().workArea;
  for(const h of [136,238,182]){
   controller.resize(h);assert.equal(prefs().height,h);
