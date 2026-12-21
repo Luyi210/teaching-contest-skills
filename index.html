@@ -14,9 +14,8 @@
 <meta property="og:url" content="https://luyi210.github.io/teaching-contest-skills/">
 <meta property="og:image" content="https://luyi210.github.io/teaching-contest-skills/assets/teacher.png">
 <link rel="icon" href="assets/brand-icon.png" type="image/png" sizes="256x256">
-<link rel="stylesheet" href="assets/official.css">
+<link rel="stylesheet" href="assets/official.css?v=guanghua">
 <title>教学比赛备赛助手 · 青教赛与教创赛</title>
-<script defer src="assets/landscape.js"></script>
 <script defer src="assets/official.js"></script>
 <script defer src="assets/rehearsal.js"></script>
 </head>
@@ -46,74 +45,9 @@
 </header>
 <main id="main">
 <section class="cover" aria-labelledby="title">
- <div class="scenery" aria-hidden="true">
-<div class="moon"></div>
-<svg class="hills" viewBox="0 0 1600 960" preserveAspectRatio="none">
-<defs>
-<linearGradient id="wash" x2="0" y2="1"><stop stop-color="var(--ridge)"/><stop offset="1" stop-color="var(--rock)" stop-opacity=".02"/></linearGradient>
-<linearGradient id="lake" x2="0" y2="1"><stop stop-color="var(--cloud)" stop-opacity=".6"/><stop offset=".6" stop-color="var(--water)" stop-opacity=".31"/><stop offset="1" stop-color="var(--water)" stop-opacity=".82"/></linearGradient>
-<filter id="washout" x="-8%" width="116%" y="-8%" height="116%"><feTurbulence baseFrequency=".017 .072" numOctaves="3" type="fractalNoise" seed="23" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter>
-</defs>
-<g fill="url(#wash)" filter="url(#washout)">
-<path opacity=".16" d="M-20 382L95 432L161 398Q195 402 230 440L334 469L425 419L527 464L617 484L716 535L850 488L953 453L1034 467L1225 393L1290 424L1345 406L1389 426L1478 375L1550 400L1620 386V679H-20Z"/>
-<path opacity=".24" d="M-20 428 69 445 135 473 163 472 272 513 380 490 453 523 555 558 619 542 764 626 918 549 1031 559 1134 511 1214 527 1274 485 1330 479 1388 425 1456 462 1481 452 1620 498V707H-20Z"/>
-<path opacity=".29" d="M-20 492 60 468 210 550 325 584 428 559 484 581 507 578 694 678 902 668 951 622 1102 585 1148 549 1189 555 1277 517 1352 521 1443 493 1537 459 1620 437V723H-20Z"/>
-<path opacity=".4" d="M-20 520Q62 520 156 562L249 588L333 612L433 645L520 657L618 709L725 740H924L1136 662L1235 638L1300 596L1321 599L1392 565L1449 567L1620 514V777H-20Z"/>
-</g>
-<path fill="url(#lake)" d="M0 721H1600V960H0Z"/>
-<g id="reeds" color="var(--wood)"></g>
-<g stroke="var(--cloud)" opacity=".73" stroke-width="1.7" stroke-linecap="round" id="water"></g>
-</svg>
-<svg class="birds" viewBox="0 0 152 84" fill="currentColor">
-<path d="M2 39q11-4 22 2Q31 28 45 27 36 30 25 46 15 38 2 39M74 15q9-2 16 4Q99 9 109 11 98 13 90 23q-7-8-16-8M69 62q8-5 18 0 4-6 12-6-6 1-12 10-10-5-18-4"/>
-</svg>
-<svg class="hall" viewBox="0 0 570 270">
-<defs>
-  <g id="firs" fill="currentColor"><path d="M-2 0 0-111 2 0"/><path d="M0-106 -11-87 -6-89 -19-73 -12-75 -26-60 -16-63 -28-47 -19-49 -33-28 -20-30 -36-13 -1-21 34-13 17-28 32-24 20-48 30-43 14-63 23-61 9-78 18-74 9-88 11-85Z"/></g>
-  <g id="wing"><path fill="currentColor" d="M0 0h128v55H0z"/>
-    <path fill="var(--paper)" opacity=".77" d="M7 7h12v18H7zm21 0h12v18H28zm21 0h12v18H49zm21 0h12v18H70zm21 0h12v18H91zm21 0h12v18h-12zM7 31h12v18H7zm21 0h12v18H28zm21 0h12v18H49zm21 0h12v18H70zm21 0h12v18H91zm21 0h12v18h-12z"/>
-  </g>
-  <g id="tower">
-   <path fill="currentColor" d="M-35 0v-62h70V0ZM-45-65V-80h90v15Z"/>
-   <path fill="var(--paper)" d="M-25-60h5v51h-5zm22 0h6v51h-6zm23 0h5v51h-5z"/>
-   <path fill="currentColor" d="M-38-99v-42h76v42Z"/>
-   <path fill="var(--paper)" d="M-32-137h8v37h-8zm17 0h8v37h-8zm20 0h8v37H5zm18 0h8v37h-8z"/>
-   <path fill="currentColor" d="M-65-132Q-44-131-25-158l-6-7q31 6 62 0l-6 7q19 27 40 26L44-123h-88ZM-75-78Q-44-79-30-109q30 4 60 0Q44-79 75-78l-21 9H-54ZM0-186l2 27h-4Z"/>
-   <path fill="none" stroke="var(--paper)" stroke-width="2" d="M-44-127h88M-51-73h102"/>
-  </g>
-</defs>
-
-<g transform="translate(194 224)" opacity=".92">
-  <use href="#wing" x="-165" y="-28"/><use href="#wing" x="37" y="-28"/>
-  <path fill="currentColor" d="M-187-28q28-1 41-29h287q17 27 46 29l-12 5H-175Z"/>
-  <path fill="none" stroke="var(--paper)" stroke-width="3" d="M-160-28h320"/>
-  <use href="#tower" transform="translate(0,-20) scale(.79)"/>
-  <path fill="currentColor" d="M-40-26v-19h80v19H36v48h-72v-48Z"/>
-  <path fill="var(--paper)" d="M-29-27h8V5h-8zm17 0h8V5h-8zm16 0h8V5H4zm17 0h8V5h-8z"/>
-</g>
-<g id="trees" filter="url(#washout)"></g>
-<path d="M0 232Q75 225 147 230L304 232Q361 236 439 243L453 248L561 254Q428 258 315 254L231 257L0 252Z" fill="currentColor"/>
-</svg>
-<svg class="twig" viewBox="0 0 485 344">
-<defs>
- <g id="flower">
-  <g fill="var(--blossom)"><path d="M0 1C-14-17-5-23 1-19 10-23 11-10 0 1M0 0Q13-22 19-11Q25-3 0 0M0-1Q26-4 16 10Q15 17 0-1M0 0Q13 20-2 19Q-13 19 0 0M0 0Q-16 19-19 7Q-24-4 0 0"/></g>
-  <path d="M-1 0l-3-6L1-3 6-7 4-1 8 2 2 3 0 8-1 3-8 4Z" fill="var(--rose)" opacity=".92"/>
-  <circle cx="0" cy="0" r="1.4" fill="#bb853e"/>
- </g>
-</defs>
-<g fill="currentColor" opacity=".82">
-<path d="M496 30C457 60 403 109 351 127Q312 138 278 151C211 163 204 150 145 184Q88 216 8 214Q82 221 147 190Q188 172 224 170Q203 205 138 217Q184 212 215 193L237 169Q266 165 293 158Q335 145 356 141Q339 155 319 189Q287 219 250 242Q298 216 326 195C352 156 373 141 401 129Q437 108 449 102L498 78Z"/>
-<path d="M151 187Q133 165 87 157Q131 167 144 190ZM309 144Q325 110 342 93Q350 78 350 40Q356 82 348 96T317 149ZM321 189Q312 242 259 298Q314 249 329 186ZM399 126Q396 79 351 37Q396 76 408 121ZM71 214Q43 248 9 253Q41 242 65 212Z"/>
-</g>
-<g stroke="currentColor" stroke-width="1.3" fill="none" opacity=".87">
-<path d="M152 187l15-29m-75 49-18-14m149-24-19-31m-69 51-35 5m215 8 12 20m-17 17 22 5m-3-131-9-19m-55 70 19-40m-86 80 2 15m-154 23 1 13m352-174 14-27"/>
-<path d="M145 185Q114 183 106 152M62 222Q34 220 21 207M322 206Q335 230 327 254M324 111Q322 83 297 62M274 268Q263 262 239 270M201 169Q184 151 183 136M357 46Q360 61 384 68M340 171Q333 146 339 133"/>
-</g>
-<g id="petals"></g>
-</svg>
-<div class="grain"></div>
-</div>
+ <div class="campus">
+  <img src="assets/guanghua.webp" width="1921" height="819" fetchpriority="high" alt="复旦大学光华楼双塔与楼前草坪的水彩插画">
+ </div>
  <div class="wrap mast">
   <div class="intro">
    <h1 id="title">备赛路上，<br>一起磨好课<span>。</span></h1>
