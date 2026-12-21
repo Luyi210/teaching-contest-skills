@@ -17,16 +17,21 @@ const src=path.join(base,'备赛 测试','XiaoLaoshi','resources','app');
 // Isolated native transaction diagnostics. Capture no release data or user files.
 const cp=require('node:child_process');
 cp.spawn=function(file,args,options){
- if (options.detached) {
+ const report=fs.openSync(path.join(root,'native.log'),'a');
+ if(options.env.XLS_PARENT){
+   console.log('Native handoff test',options.detached,options.env.XLS_PARENT);
    const note=message=>"[IO.File]::AppendAllText([IO.Path]::Combine($work, 'trace.txt'), ("+message+") + [Environment]::NewLine)";
    args[args.length-1]=args.at(-1)
+     .replace("if (!$parent.WaitForExit", note("'arm ' + $PID + ' for ' + $parent.Id")+'\nif (!$parent.WaitForExit')
+     .replace("exit 5",note("'no consent'")+';exit 5')
      .replace('Move-Directory $target $backup', note("'old'")+'\n Move-Directory $target $backup')
      .replace('Move-Directory $incoming $target',note("'new'")+'\n Move-Directory $incoming $target')
      .replace('for ($i = 0; $i -lt 225', note("'pid ' + $next.Id")+'\n for ($i = 0; $i -lt 225')
      .replace('    # Do not terminate',note('$_.Exception.Message + $_.ScriptStackTrace')+'\n    # Do not terminate')
      .replace('Add-Type -AssemblyName System.Windows.Forms',note('$_.Exception.Message + $_.ScriptStackTrace')+'\n exit 7');
  }
- const proc=spawn(file,args,{...options,detached:false,stdio:'ignore'});
+ const proc=spawn(file,args,{...options,detached:false,stdio:['ignore',report,report]});
+ fs.closeSync(report);
  return proc;
 };
 const tx=require(path.join(src,'updates','transaction.cjs'));
@@ -73,7 +78,7 @@ async function install(stage,expected){
    parent.once('error',reject);parent.once('close',resolve);
   });
   assert.equal(status,0,'update initiator must exit normally');
-  const deadline=Date.now()+92000;
+  const deadline=Date.now()+55000;
   let last='';
   while(fs.existsSync(stage.work)&&Date.now()<deadline){
    try{
@@ -83,6 +88,8 @@ async function install(stage,expected){
    }catch{}
    await wait(500)
   }
+  console.log('State',fs.readdirSync(root),fs.existsSync(stage.work)&&fs.readdirSync(stage.work));
+  console.log('Diagnostics',fs.readFileSync(path.join(root,'native.log'),'utf8').slice(-1900));
   assert(!fs.existsSync(stage.work),'update transaction incomplete');
   assert.equal(fs.existsSync(stage.backup),expected===0,'swap or rollback result');
   assert(fs.existsSync(path.join(target,'XiaoLaoshi.exe')));
@@ -105,7 +112,7 @@ async function install(stage,expected){
   await wait(450);
   assert(fs.existsSync(path.join(stage.work,'proceed')));
   assert(!fs.existsSync(stage.backup),'must wait for actual parent exit');
-  console.log('PASS helper armed and waiting for its own parent process to exit');
+  console.log(fs.readdirSync(stage.work));console.log('PASS helper armed and waiting for its own parent process to exit');
   return; // No explicit exit, mock parent, or synthetic process termination.
  }
  // The signed feed can be published after this pre-publication check.
