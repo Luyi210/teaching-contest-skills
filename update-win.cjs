@@ -108,7 +108,15 @@ async function install(stage,expected){
   fs.appendFileSync(process.env.GITHUB_OUTPUT,'live='+live+'\n');
   return;
  }
- fs.cpSync(previous,target,{recursive:true,errorOnExist:true,force:false});
+ // Set up the test directory explicitly and verify the whole old release
+ // is usable before adding a fictional user file to the portable folder.
+ fs.mkdirSync(target);
+ for(const entry of fs.readdirSync(previous)){
+  fs.cpSync(path.join(previous,entry),path.join(target,entry),{recursive:true,errorOnExist:true,force:false});
+ }
+ assert.equal(fs.statSync(path.join(target,'XiaoLaoshi.exe')).size,fs.statSync(path.join(previous,'XiaoLaoshi.exe')).size);
+ assert.equal(JSON.parse(fs.readFileSync(path.join(target,'resources','app','package.json'),'utf8')).version,installed);
+ console.log('PASS staged original Windows '+installed+' in an isolated portable directory');
  const file='老师的材料（模拟）.txt';
  fs.writeFileSync(path.join(target,file),'fixture');
  const stage=await tx.begin(target,installed,info.size);
