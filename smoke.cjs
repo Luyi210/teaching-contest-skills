@@ -36,6 +36,8 @@ app.whenReady().then(async()=>{
  await until(()=>js("typeof data!=='undefined' && !!data && !!host && Object.keys(window.teachingModules||{}).length===8"),'8 skills');
  assert.equal(await js('Object.keys(data.tracks).length'),6);
  assert.equal(await js('typeof require'),'undefined');
+ assert(await js("document.title==='教学比赛备赛助手'&&['fudan-seal.svg','cfd-logo.png'].every(file=>[...document.images].some(i=>i.src.endsWith(file)&&i.complete&&i.naturalWidth>0&&i.getBoundingClientRect().width>0))"));
+ log('product name and both visible marks OK');
  assert(w.isVisible());assert(BrowserWindow.getAllWindows().length>=2);
  if(pass==='restore')assert.equal(await js('record().course'),'物理实验');
  log('ready: isolated workbench, pet, six stages and eight skills');

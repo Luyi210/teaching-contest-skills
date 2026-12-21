@@ -18,11 +18,11 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $archive = "$env:RUNNER_TEMP\app.zip"
-          curl.exe --silent --show-error --location --fail --retry 2 --max-time 180 -o $archive 'https://github.com/Luyi210/teaching-contest-skills/releases/download/windows-v0.16.0/XiaoLaoshi-0.16.0-Windows-x64.zip'
+          curl.exe --silent --show-error --location --fail --retry 2 --max-time 180 -o $archive 'https://github.com/Luyi210/teaching-contest-skills/releases/download/windows-v0.17.0/XiaoLaoshi-0.17.0-Windows-x64.zip'
           if ($LASTEXITCODE) { throw 'ZIP download failed' }
           $digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash
           Write-Output "SHA-256 $digest"
-          if ($digest -ne 'cc80c4b30e0640bc9f4412b06b6a190063c09935f62a95967c2755749953f9cc') { throw 'Release mismatch' }
+          if ($digest -ne '012036dcd296e706411611c99416337b3df2ba23e19438d0b846c991364613da') { throw 'Release mismatch' }
           Expand-Archive -LiteralPath $archive -DestinationPath "$env:RUNNER_TEMP\备赛 测试"
       - name: Start unchanged executable from an extracted Chinese path
         shell: pwsh
