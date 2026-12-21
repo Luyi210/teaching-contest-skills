@@ -13,12 +13,17 @@ const handoff=process.argv[2]==='--handoff';
 const root=handoff?process.argv[3]:fs.mkdtempSync(path.join(base,'教学 升级 [测试]-'));
 assert.equal(path.dirname(root),base);
 const target=path.join(root,'XiaoLaoshi');
+const previous=path.join(base,'previous','XiaoLaoshi');
+const oldApp=path.join(previous,'resources','app');
+const installed=require(path.join(oldApp,'package.json')).version;
+assert.equal(installed,'0.18.0');
 const src=path.join(base,'备赛 测试','XiaoLaoshi','resources','app');
-const tx=require(path.join(src,'updates','transaction.cjs'));
-const feed=require(path.join(src,'updates','feed.cjs'));
 const {version}=require(path.join(src,'package.json'));
+const feed=require(path.join(oldApp,'updates','feed.cjs'));
+const tx=require(path.join(oldApp,'updates','transaction.cjs'));
 const zip=path.join(base,'app.zip');
-const info=handoff?null:{version,size:fs.statSync(zip).size,sha256:createHash('sha256').update(fs.readFileSync(zip)).digest('hex')};
+const info=feed.release(fs.readFileSync(path.join(__dirname,'candidate.json')));
+assert.equal(info.version,version);assert(feed.newer(version,installed));
 const ps=path.join(process.env.SystemRoot,'System32','WindowsPowerShell','v1.0','powershell.exe');
 const stopIsolatedWin=()=>execFileSync(ps,['-NoProfile','-NonInteractive','-Command',
  'Get-Process -Name XiaoLaoshi -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $env:CI_APP } | Stop-Process -Force -ErrorAction SilentlyContinue; exit 0'],
@@ -85,20 +90,28 @@ async function install(stage,expected){
   console.log('PASS helper armed and waiting for its own parent process to exit');
   return; // No explicit exit, mock parent, or synthetic process termination.
  }
- // The signed feed can be published after this pre-publication check.
- let published;
- try{published=await feed.latest(new AbortController().signal)}catch{
-  console.log('Live feed unavailable, verify it separately after deploying Pages.');
+ if(process.argv[2]==='--channel'){
+  assert.equal(info.size,fs.statSync(zip).size);
+  const hash=createHash('sha256');
+  for await(const chunk of fs.createReadStream(zip))hash.update(chunk);
+  assert.equal(hash.digest('hex'),info.sha256);
+  console.log('PASS signed candidate and exact ZIP verified with original '+installed+' release');
+  const published=await feed.latest();
+  const live=published.version===version;
+  if(live){
+   assert.deepEqual(published,info);
+   console.log('PASS production channel now advertises the exact signed release');
+  }else{
+   assert.equal(published.version,installed,'unexpected published version');
+   console.log('Preflight only: production still on '+installed+'. Rerun after publishing for the live startup test.');
+  }
+  fs.appendFileSync(process.env.GITHUB_OUTPUT,'live='+live+'\n');
+  return;
  }
- if(published?.version===version){
-  assert.equal(published.sha256,info.sha256);assert.equal(published.size,info.size);
-  console.log('PASS published Ed25519 feed and exact GitHub release');
- }
- fs.mkdirSync(target);
- fs.writeFileSync(path.join(target,'XiaoLaoshi.exe'),'Previous version placeholder');
+ fs.cpSync(previous,target,{recursive:true,errorOnExist:true,force:false});
  const file='老师的材料（模拟）.txt';
  fs.writeFileSync(path.join(target,file),'fixture');
- const stage=await tx.begin(target,'0.17.0',info.size);
+ const stage=await tx.begin(target,installed,info.size);
  fs.copyFileSync(zip,stage.archive);
  await assert.rejects(tx.extract(stage,{...info,sha256:'0'.repeat(64)}));
  assert(!fs.existsSync(path.join(stage.work,'XiaoLaoshi')));
@@ -107,9 +120,14 @@ async function install(stage,expected){
  await install(stage,0);
  assert.equal(fs.readFileSync(path.join(stage.backup,file),'utf8'),'fixture');
  const active=path.join(target,'resources','app','package.json');
- assert.equal(JSON.parse(fs.readFileSync(active,'utf8')).main,'main.cjs');
+ const pkg=JSON.parse(fs.readFileSync(active,'utf8'));
+ assert.equal(pkg.main,'main.cjs');
+ assert.equal(pkg.version,version);
+ assert.equal(JSON.parse(fs.readFileSync(path.join(stage.backup,'resources','app','package.json'),'utf8')).version,installed);
+ assert(!fs.existsSync(path.join(target,'resources','app','Web','landscape.js')));
+ assert.deepEqual(fs.readFileSync(path.join(target,'resources','app','Web','guanghua.svg')),fs.readFileSync(path.join(src,'Web','guanghua.svg')));
  assert(!fs.existsSync(stage.work));
- console.log('PASS verified release ZIP extracted, new desktop painted after restart, previous folder retained');
+ console.log('PASS '+installed+' updater installed '+version+', new desktop painted with Guanghua Towers, previous folder retained');
  // Provoke a startup error after the swap, independently of archive validation.
  // This synthetic file is never distributed in the software.
  const bad=await tx.begin(target,version,info.size);

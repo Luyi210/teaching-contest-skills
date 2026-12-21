@@ -7,23 +7,36 @@ permissions:
 jobs:
   test:
     runs-on: windows-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Fetch and verify the exact Windows ZIP
+      - name: Verify both Windows releases and the signed update with the old client
         id: zip
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $archive = "$env:RUNNER_TEMP\app.zip"
-          curl.exe --silent --show-error --location --fail --retry 2 --max-time 180 -o $archive 'https://github.com/Luyi210/teaching-contest-skills/releases/download/windows-v0.18.0/XiaoLaoshi-0.18.0-Windows-x64.zip'
+          $previous = "$env:RUNNER_TEMP\previous.zip"
+          curl.exe --proto '=https' --silent --show-error --location --fail --retry 2 --max-time 180 -o $previous 'https://github.com/Luyi210/teaching-contest-skills/releases/download/windows-v0.18.0/XiaoLaoshi-0.18.0-Windows-x64.zip'
+          if ($LASTEXITCODE) { throw 'Previous ZIP download failed' }
+          if ((Get-FileHash -Algorithm SHA256 -LiteralPath $previous).Hash -ne '20488948ddd9c36a7d1eb3e405f8f7cd8d24998ac7b37d805b066a097660fb86') { throw 'Previous ZIP mismatch' }
+          Expand-Archive -LiteralPath $previous -DestinationPath "$env:RUNNER_TEMP\previous"
+          curl.exe --proto '=https' --silent --show-error --location --fail --retry 2 --max-time 180 -o $archive 'https://github.com/Luyi210/teaching-contest-skills/releases/download/windows-v0.18.1/XiaoLaoshi-0.18.1-Windows-x64.zip'
           if ($LASTEXITCODE) { throw 'ZIP download failed' }
           $digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash
           Write-Output "SHA-256 $digest"
-          if ($digest -ne '20488948ddd9c36a7d1eb3e405f8f7cd8d24998ac7b37d805b066a097660fb86') { throw 'Release mismatch' }
+          if ($digest -ne 'ce9e249195d5eb911531cf8382d76eee0f7947271f2f5734257874a19e02350b') { throw 'Release mismatch' }
           Expand-Archive -LiteralPath $archive -DestinationPath "$env:RUNNER_TEMP\备赛 测试"
+          node .\update-win.cjs --channel
+          if ($LASTEXITCODE) { throw 'Update channel verification failed' }
+      - name: Published channel, unmodified Windows desktop update from startup
+        if: ${{ steps.zip.outputs.live == 'true' }}
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          .\live-update.ps1
       - name: Portable updater, real restart and forced rollback
         if: ${{ !cancelled() && steps.zip.outcome == 'success' }}
         shell: pwsh

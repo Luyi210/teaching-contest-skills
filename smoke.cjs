@@ -39,6 +39,11 @@ app.whenReady().then(async()=>{
  assert(await js("document.title==='教学比赛备赛助手'&&['fudan-seal.svg','cfd-logo.png'].every(file=>[...document.images].some(i=>i.src.endsWith(file)&&i.complete&&i.naturalWidth>0&&i.getBoundingClientRect().width>0))"));
  assert(await js("document.querySelector('.institutionMarks img').getBoundingClientRect().bottom<=document.querySelector('.cfdMark').getBoundingClientRect().top+1"));
  log('product name and both visible marks stacked OK');
+ await until(()=>js(`[...document.querySelectorAll('.scenery img')].some(i=>
+   i.src.endsWith('/guanghua.svg') && i.complete && i.naturalWidth>0
+   && i.getBoundingClientRect().width>0 && i.getBoundingClientRect().height>0)`),'Guanghua Towers');
+ assert(await js("!document.querySelector('script[src$=\"landscape.js\"]')"));
+ log('Guanghua Towers SVG loaded locally, previous lake script absent');
  let checked=false;
  const original=dialog.showMessageBox;
  dialog.showMessageBox=async(...args)=>{checked=args.at(-1).message.includes('预览或测试');return {response:0}};
