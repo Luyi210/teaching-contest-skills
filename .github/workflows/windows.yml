@@ -41,6 +41,11 @@ jobs:
         if: ${{ !cancelled() && steps.zip.outcome == 'success' }}
         shell: pwsh
         run: |
+          $repro = Join-Path $env:RUNNER_TEMP '教学 升级 [测试]'
+          [IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $env:RUNNER_TEMP 'previous.zip'), $repro)
+          foreach ($member in @('XiaoLaoshi\XiaoLaoshi.exe','XiaoLaoshi\resources\app\package.json')) {
+            if (!(Test-Path -LiteralPath (Join-Path $repro $member))) { throw "Missing original release member $member" }
+          }
           node .\update-win.cjs
           if ($LASTEXITCODE) { throw 'Updater checks failed' }
       - name: Start unchanged executable from an extracted Chinese path
@@ -102,6 +107,8 @@ jobs:
             $p = Start-Process -FilePath "$folder\XiaoLaoshi.exe" -PassThru
             if (!$p.WaitForExit(95000)) { $p.Kill($true); Write-Output "$suite timeout"; $problems += $suite }
             if (Test-Path $env:TEST_LOG) { Get-Content $env:TEST_LOG }
+            $p.Refresh()
+            Write-Output "$suite exit $($p.ExitCode)"
             if ($p.ExitCode -ne 0 -or !(Test-Path $env:TEST_LOG)) { $problems += $suite }
           }
           if ($problems) { throw "Failed suites $problems" }

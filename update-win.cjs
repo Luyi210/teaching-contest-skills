@@ -10,7 +10,8 @@ assert(process.env.GITHUB_ACTIONS==='true'&&process.platform==='win32');
 const base=process.env.RUNNER_TEMP;
 assert(path.isAbsolute(base));
 const handoff=process.argv[2]==='--handoff';
-const root=handoff?process.argv[3]:fs.mkdtempSync(path.join(base,'教学 升级 [测试]-'));
+const root=path.join(base,'教学 升级 [测试]');
+if(handoff)assert.equal(process.argv[3],root);
 assert.equal(path.dirname(root),base);
 const target=path.join(root,'XiaoLaoshi');
 const previous=path.join(base,'previous','XiaoLaoshi');
@@ -108,12 +109,7 @@ async function install(stage,expected){
   fs.appendFileSync(process.env.GITHUB_OUTPUT,'live='+live+'\n');
   return;
  }
- // Set up the test directory explicitly and verify the whole old release
- // is usable before adding a fictional user file to the portable folder.
- fs.mkdirSync(target);
- for(const entry of fs.readdirSync(previous)){
-  fs.cpSync(path.join(previous,entry),path.join(target,entry),{recursive:true,errorOnExist:true,force:false});
- }
+ // The workflow unpacks the verified 0.18.0 archive here before starting Node.
  assert.equal(fs.statSync(path.join(target,'XiaoLaoshi.exe')).size,fs.statSync(path.join(previous,'XiaoLaoshi.exe')).size);
  assert.equal(JSON.parse(fs.readFileSync(path.join(target,'resources','app','package.json'),'utf8')).version,installed);
  console.log('PASS staged original Windows '+installed+' in an isolated portable directory');
