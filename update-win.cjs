@@ -30,6 +30,22 @@ cp.spawn=function(file,args,options){
      .replace('    # Do not terminate',note('$_.Exception.Message + $_.ScriptStackTrace')+'\n    # Do not terminate')
      .replace('Add-Type -AssemblyName System.Windows.Forms',note('$_.Exception.Message + $_.ScriptStackTrace')+'\n exit 7');
  }
+ if (options.env.XLS_PARENT) {
+    options.env.XLS_INSTALL= args.at(-1);
+    args[args.length-1]=`
+      $ErrorActionPreference = 'Stop'
+      $start = [Diagnostics.ProcessStartInfo]::new()
+      $start.FileName = [IO.Path]::Combine($PSHOME, 'powershell.exe')
+      $start.Arguments = '-NoProfile -NonInteractive -NoLogo -Command ' + [char]34 + $env:XLS_INSTALL + [char]34
+      $start.EnvironmentVariables.Remove('XLS_INSTALL')
+      $start.UseShellExecute = $false
+      $start.CreateNoWindow = $true
+      $start.WorkingDirectory = [IO.Path]::GetDirectoryName($env:XLS_WORK)
+      $installer = [Diagnostics.Process]::Start($start)
+      $installer.WaitForExit()
+      exit $installer.ExitCode
+    `
+ }
  const proc=spawn(file,args,{...options,detached:false,stdio:['ignore',report,report]});
  fs.closeSync(report);
  return proc;
