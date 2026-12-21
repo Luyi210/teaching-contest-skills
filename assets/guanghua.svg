@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 360" width="1024" height="360" fill="none">
+  <title>复旦大学光华楼</title>
+  <defs>
+    <!-- Eight bays across each tower. The central axis is x = 512. -->
+    <pattern id="bay" patternUnits="userSpaceOnUse" x="418" y="49" width="8" height="10">
+      <path fill="#a4bfd9" d="M0 0h7v8H0z"/>
+      <path stroke="#7899bb" stroke-width=".7" d="M.4 8V.4H7"/>
+      <path stroke="#e9f1f8" stroke-width=".7" d="M3.6 0v8"/>
+    </pattern>
+    <pattern id="glass" patternUnits="userSpaceOnUse" width="7" height="12">
+      <path fill="#c0d4e7" d="M0 0h7v12H0z"/>
+      <path stroke="#90adca" stroke-width=".8" d="M.4 12V.4H7"/>
+    </pattern>
+    <pattern id="colonnade" patternUnits="userSpaceOnUse" x="411" width="13" height="48">
+      <path fill="#87a5c6" d="M0 0h13v48H0z"/>
+      <path fill="#f9fcff" d="M0 0h4v48H0z"/>
+      <path stroke="#5c81ad" d="M4 0v48"/>
+    </pattern>
+    <g id="tower">
+      <!-- Open crown, end piers, window bays and double-height lobby -->
+      <path d="M450 17V4m-8 12V9m15 7V8M420 18h60" stroke-width=".9"/>
+      <path fill="#f8fbff" d="M406 290V43h8V18h71v23h6v249z"/>
+      <path fill="url(#colonnade)" d="M417 22h65v20h-65z"/>
+      <path fill="#edf5fc" d="M412 17h75v4h-75zm-7 24h87v4h-87z"/>
+      <path fill="url(#bay)" d="M418 49h64v198h-64z"/>
+      <path opacity=".44" d="M410 46v202m4-202v202m72-202v202"/>
+      <path fill="#87a7c6" fill-opacity=".34" d="M491 45l7 9v225h-7z"/>
+      <path fill="#a8bfd8" d="M415 255h70v34h-70z"/>
+      <path stroke="#f7fcff" stroke-width="4.6" d="M417 254v36m13-36v36m13-36v36m14-36v36m13-36v36m13-36v36"/>
+      <path d="M418 254v35m13-35v35m13-35v35m14-35v35m13-35v35m13-35v35"/>
+      <path fill="#f7fbff" d="M404 250h89v4h-89z"/>
+    </g>
+    <g id="wing">
+      <path fill="#f6faff" d="M287 329V211h119v118z"/>
+      <path fill="#deeaf5" d="M307 210l9-13h15l9 13zm12-12-3 12m-4-7h23"/>
+      <path fill="url(#glass)" d="M296 219h105v26H296zm5 32h100v53H301z"/>
+      <path fill="#f4f9fd" d="M284 209h122v4H284zm5 21h117v4H289zm0 14h117v5H289z"/>
+      <path d="M323 250v54m35-54v54m33-54v54" stroke-width="5" stroke="#f6faff"/>
+      <path d="M325 250v54m35-54v54m33-54v54"/>
+      <path fill="#adc5de" d="M293 309h107v18H293z"/>
+      <path fill="#f7fbff" d="M182 332v-91h123v91z"/>
+      <path fill="#e0ecf6" d="M194 241l10-13h14l11 13zm18-12 5 12"/>
+      <path fill="url(#glass)" d="M187 249h112v13H187zm0 18h112v37H187z"/>
+      <path fill="#f5f9fd" d="M179 240h129v5H179zm3 22h123v5H182z"/>
+      <path fill="#b6cde4" d="M184 310h119v19H184z"/>
+      <path stroke-width="6" stroke="#f6faff" d="M218 267v37m42-37v37m-50 5v19m33-19v19m32-19v19m58-19v19m36-19v19"/>
+      <path d="M221 267v37m42-37v37m-50 5v19m33-19v19m32-19v19m58-19v19m36-19v19m-190-18h218M158 333h227m-254 3h109"/>
+    </g>
+    <g id="half">
+      <use xlink:href="#wing"/>
+      <use xlink:href="#tower"/>
+    </g>
+  </defs>
+  <g stroke="#6689b0" stroke-width="1.15" stroke-linejoin="round">
+    <path opacity=".45" d="M24 338h976M85 342h149m482 0h201M321 349h251m141 0h71"/>
+    <use xlink:href="#half"/>
+    <use xlink:href="#half" transform="translate(1024) scale(-1 1)"/>
+    <!-- The recessed link and main entrance are slightly darker. -->
+    <path fill="#f6faff" d="M491 149h42v140h-42z"/>
+    <path fill="url(#glass)" d="M493 181h38v107h-38z"/>
+    <path stroke="#f7fbff" stroke-width="3.5" d="M502 181v106m10-106v106m10-106v106"/>
+    <path fill="#e5eef7" d="M490 149h44v4h-44zm0 25h44v4h-44z"/>
+    <path stroke="#87a5c6" stroke-width="5" d="M496 154v19m8-19v19m8-19v19m8-19v19m8-19v19"/>
+    <path fill="#fbfdff" d="M383 288h258v5H383z"/>
+    <path fill="url(#colonnade)" d="M390 294h244v30H390z"/>
+    <path fill="#c1d5e6" d="M499 298h26v26h-26z"/>
+    <path d="M505 324v-20h14v20m-7-20v20"/>
+    <path fill="#f5faff" d="M390 324h244l15 14H375z"/>
+    <path d="M386 328h252m-257 5h262m-196-9-5 14m135-14 5 14m-126 7h168"/>
+  </g>
+</svg>
