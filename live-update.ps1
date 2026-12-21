@@ -23,8 +23,9 @@ function Read-Version([string]$At) {
 $from = Read-Version $source
 $to = Read-Version $new
 if ($from -ne '0.18.0' -or [version]$to -le [version]$from) { throw 'Wrong release pair' }
-[void][IO.Directory]::CreateDirectory($root)
-Copy-Item -LiteralPath $source -Destination $folder -Recurse
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $env:RUNNER_TEMP 'previous.zip'),$root)
+if ((Read-Version $folder) -ne $from -or !(Test-Path -LiteralPath $exe)) { throw 'Old desktop extraction failed' }
 [void][IO.Directory]::CreateDirectory($profileDir)
 [IO.File]::WriteAllText($record, '{"schema":3,"track":"youth","level":"campus","tracks":{"youth":{"course":"虚构升级测试课"}}}')
 Add-Type -AssemblyName UIAutomationClient
@@ -43,13 +44,13 @@ function Confirm-TestDialog([string]$message,[string]$action,[int]$seconds) {
     if ($oldApp.HasExited) { throw "Old desktop closed before $action" }
     foreach ($win in $desktop.FindAll($scope::Children,$owner)) {
       try {
-        if ($win.Current.ClassName -ne '#32770') { continue }
         $nodes = $win.FindAll($scope::Descendants,[System.Windows.Automation.Condition]::TrueCondition)
         $names = @($nodes | ForEach-Object { $_.Current.Name })
         if (($names -join ' ') -match '未能完成更新') { throw "Update failed while waiting for $action" }
         if (!(($names -join ' ').Contains($message))) { continue }
         foreach ($node in $nodes) {
-          if ($node.Current.ControlType -eq [System.Windows.Automation.ControlType]::Button -and
+          if ($node.Current.ProcessId -eq $oldApp.Id -and
+              $node.Current.ControlType -eq [System.Windows.Automation.ControlType]::Button -and
               $node.Current.Name.Replace('&','') -eq $action -and $node.Current.IsEnabled) {
             $node.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
             Write-Output "PASS unmodified client displayed '$message' and accepted '$action' on the test profile"
@@ -70,7 +71,9 @@ try {
   [void]$oldApp.Handle
   Confirm-TestDialog "发现新版本 $to" '立即更新' 45
   Confirm-TestDialog '新版已准备好，重启后生效' '已保存，重启更新' 270
-  if (!$oldApp.WaitForExit(60000) -or $oldApp.ExitCode -ne 0) { throw 'Original release did not exit cleanly' }
+  if (!$oldApp.WaitForExit(60000)) { throw 'Original release did not exit within 60 seconds' }
+  $oldApp.Refresh()
+  if ($oldApp.ExitCode -ne 0) { throw "Original release exit code $($oldApp.ExitCode)" }
   $deadline = [DateTime]::UtcNow.AddSeconds(85)
   $ready = $null
   while ([DateTime]::UtcNow -lt $deadline) {
