@@ -13,6 +13,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Fetch and verify the exact Windows ZIP
+        id: zip
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -21,7 +22,7 @@ jobs:
           if ($LASTEXITCODE) { throw 'ZIP download failed' }
           $digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash
           Write-Output "SHA-256 $digest"
-          if ($digest -ne 'f8b0e6a80d61a7e07ba297cec0212d6fd0e8f6115715678ed48895c4c8951cb7') { throw 'Release mismatch' }
+          if ($digest -ne 'cc80c4b30e0640bc9f4412b06b6a190063c09935f62a95967c2755749953f9cc') { throw 'Release mismatch' }
           Expand-Archive -LiteralPath $archive -DestinationPath "$env:RUNNER_TEMP\备赛 测试"
       - name: Start unchanged executable from an extracted Chinese path
         shell: pwsh
@@ -64,3 +65,24 @@ jobs:
             Write-Output $lines
             if ($p.ExitCode -ne 0 -or !($lines -contains "PASS $pass")) { throw "Failed $pass" }
           }
+      - name: Test Office formats, PDF, desktop pet and synthetic recordings
+        if: ${{ !cancelled() && steps.zip.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $folder = "$env:RUNNER_TEMP\备赛 测试\XiaoLaoshi"
+          $app = "$folder\resources\app"
+          Copy-Item .\cases "$app\cases" -Recurse
+          $env:WIN_VIDEO_FIXTURES = "$env:GITHUB_WORKSPACE\fixtures"
+          $problems = @()
+          foreach ($suite in @('readers','pet-electron','video')) {
+            $pkg = Get-Content "$app\package.json" -Raw | ConvertFrom-Json
+            $pkg.main = "cases/$suite.cjs"
+            $pkg | ConvertTo-Json -Depth 10 | Set-Content "$app\package.json" -Encoding utf8NoBOM
+            $env:TEST_LOG = "$env:RUNNER_TEMP\$suite.log"
+            $p = Start-Process -FilePath "$folder\XiaoLaoshi.exe" -PassThru
+            if (!$p.WaitForExit(95000)) { $p.Kill($true); Write-Output "$suite timeout"; $problems += $suite }
+            if (Test-Path $env:TEST_LOG) { Get-Content $env:TEST_LOG }
+            if ($p.ExitCode -ne 0 -or !(Test-Path $env:TEST_LOG)) { $problems += $suite }
+          }
+          if ($problems) { throw "Failed suites $problems" }
