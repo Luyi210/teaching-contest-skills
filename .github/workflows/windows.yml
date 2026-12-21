@@ -14,12 +14,10 @@ jobs:
           persist-credentials: false
       - name: Fetch and verify the exact Windows ZIP
         shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
           $archive = "$env:RUNNER_TEMP\app.zip"
-          curl.exe --silent --show-error --location --fail --retry 2 --max-time 180 -H "Authorization: Bearer $env:GH_TOKEN" -H "Accept: application/octet-stream" -o $archive 'https://api.github.com/repos/Luyi210/teaching-contest-skills/releases/assets/914827707'
+          curl.exe --silent --show-error --location --fail --retry 2 --max-time 180 -o $archive 'https://github.com/Luyi210/teaching-contest-skills/releases/download/windows-v0.16.0/XiaoLaoshi-0.16.0-Windows-x64.zip'
           if ($LASTEXITCODE) { throw 'ZIP download failed' }
           $digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash
           Write-Output "SHA-256 $digest"
