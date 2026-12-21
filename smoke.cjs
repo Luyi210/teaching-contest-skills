@@ -37,7 +37,15 @@ app.whenReady().then(async()=>{
  assert.equal(await js('Object.keys(data.tracks).length'),6);
  assert.equal(await js('typeof require'),'undefined');
  assert(await js("document.title==='教学比赛备赛助手'&&['fudan-seal.svg','cfd-logo.png'].every(file=>[...document.images].some(i=>i.src.endsWith(file)&&i.complete&&i.naturalWidth>0&&i.getBoundingClientRect().width>0))"));
- log('product name and both visible marks OK');
+ assert(await js("document.querySelector('.institutionMarks img').getBoundingClientRect().bottom<=document.querySelector('.cfdMark').getBoundingClientRect().top+1"));
+ log('product name and both visible marks stacked OK');
+ let checked=false;
+ const original=dialog.showMessageBox;
+ dialog.showMessageBox=async(...args)=>{checked=args.at(-1).message.includes('预览或测试');return {response:0}};
+ await js("document.querySelector('.identity').click();document.querySelector('[data-desk=checkUpdate]').click()");
+ await until(()=>checked,'manual check update channel without network');
+ dialog.showMessageBox=original;
+ log('updates action delivered, no network check in test mode');
  assert(w.isVisible());assert(BrowserWindow.getAllWindows().length>=2);
  if(pass==='restore')assert.equal(await js('record().course'),'物理实验');
  log('ready: isolated workbench, pet, six stages and eight skills');
@@ -70,6 +78,7 @@ app.whenReady().then(async()=>{
   await js("post('pdf',{page:17});void 0");
   const reader=await until(()=>match('/manual/index.html'),'handbook');
   await until(()=>reader.webContents.executeJavaScript("!!document.querySelector('canvas')&&document.title.includes('第 17 / 41')"),'manual page 17');
+  assert(await reader.webContents.executeJavaScript("[...document.images].every(i=>i.complete&&i.naturalWidth>0)&&document.querySelector('.marks img').getBoundingClientRect().bottom<document.querySelector('.marks span').getBoundingClientRect().top"));
   log('plan export and handbook p.17 OK');reader.close();
  }else log('saved course restored');
  if(process.platform==='win32'){
