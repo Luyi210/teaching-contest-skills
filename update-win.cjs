@@ -15,7 +15,7 @@ const src=path.join(base,'备赛 测试','XiaoLaoshi','resources','app');
 // Report native updater failures in the isolated runner only.
 const cp=require('node:child_process');
 cp.spawn=function(file,args,options){
- const proc=spawn(file,args,{...options,stdio:['ignore','inherit','inherit']});
+ const proc=spawn(file,args,{...options,detached:false,stdio:'ignore'});
  proc.on('exit',code=>console.log('Native helper',path.basename(file),code));
  return proc;
 };
