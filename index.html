@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://luyi210.github.io/teaching-contest-skills/">
 <meta property="og:image" content="https://luyi210.github.io/teaching-contest-skills/assets/teacher.png">
 <link rel="icon" href="assets/brand-icon.png" type="image/png" sizes="256x256">
-<link rel="stylesheet" href="assets/official.css?v=guanghua-ink">
+<link rel="stylesheet" href="assets/official.css?v=guanghua-181">
 <title>教学比赛备赛助手 · 青教赛与教创赛</title>
 <script defer src="assets/official.js"></script>
 <script defer src="assets/rehearsal.js"></script>
@@ -53,9 +53,9 @@
    <h1 id="title">备赛路上，<br>一起磨好课<span>。</span></h1>
    <p>陪你准备青教赛和教创赛。<br>读懂通知，安排磨课，练习回应评委的追问。</p>
    <div class="heroactions">
-    <div><a class="btn primary" href="https://github.com/Luyi210/teaching-contest-skills/releases/download/windows-v0.18.0/XiaoLaoshi-0.18.0-Windows-x64.zip" rel="noopener noreferrer" aria-describedby="winPlatform"><svg class="ico" aria-hidden="true"><use href="#win"/></svg>下载 Windows 版</a>
+    <div><a class="btn primary" href="https://github.com/Luyi210/teaching-contest-skills/releases/download/windows-v0.18.1/XiaoLaoshi-0.18.1-Windows-x64.zip" rel="noopener noreferrer" aria-describedby="winPlatform"><svg class="ico" aria-hidden="true"><use href="#win"/></svg>下载 Windows 版</a>
      <span id="winPlatform">Windows 10/11 x64</span></div>
-    <div><a class="btn outline" href="mac/xiaolaoshi-0.18.0-mac-arm64.zip" download aria-describedby="macPlatform"><svg class="ico" aria-hidden="true"><use href="#mac"/></svg>下载 Mac 版</a>
+    <div><a class="btn outline" href="mac/xiaolaoshi-0.18.1-mac-arm64.zip" download aria-describedby="macPlatform"><svg class="ico" aria-hidden="true"><use href="#mac"/></svg>下载 Mac 版</a>
      <span id="macPlatform">Apple 芯片 · macOS 14+</span></div>
    </div>
    <div class="shortcuts">
@@ -66,7 +66,7 @@
   <button id="pet" type="button" aria-label="点桌面助手，换一条备赛建议">
    <span class="shadow"></span>
    <img fetchpriority="high" id="teacher" src="assets/teacher.png" width="384" height="640" alt="穿着藏青正装的教学比赛备赛助手，佩戴复旦大学和教师教学发展中心双徽章">
-   <span id="voice" aria-live="polite">老师好，今天想练哪一段？</span>
+   <span id="voice" class="hello" aria-live="polite">老师好，今天想练哪一段？</span>
   </button>
  </div>
 </section>
@@ -163,8 +163,8 @@
     <p>Windows 10 / 11 · x64（Intel 或 AMD）</p>
     <p>免安装。选择「全部解压」后，双击 <b translate="no">XiaoLaoshi.exe</b>。此版本没有数字签名。</p></div>
    </div>
-   <div class="getApp"><a class="btn primary" href="https://github.com/Luyi210/teaching-contest-skills/releases/download/windows-v0.18.0/XiaoLaoshi-0.18.0-Windows-x64.zip" rel="noopener noreferrer" aria-describedby="winSize"><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载 Windows 版</a>
-   <span id="winSize">0.18.0 · ZIP · 231.2 MB</span></div>
+   <div class="getApp"><a class="btn primary" href="https://github.com/Luyi210/teaching-contest-skills/releases/download/windows-v0.18.1/XiaoLaoshi-0.18.1-Windows-x64.zip" rel="noopener noreferrer" aria-describedby="winSize"><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载 Windows 版</a>
+   <span id="winSize">0.18.1 · ZIP · 229.9 MB</span></div>
   </article>
   <article class="appRow" id="macos">
    <div class="appInfo"><svg class="ico" aria-hidden="true"><use href="#mac"/></svg>
@@ -172,8 +172,8 @@
     <p>Apple 芯片 · macOS 14 及以上</p>
     <p>解压后，将应用拖入「应用程序」。此版本已在本地签名，尚未经 Apple 公证。</p></div>
    </div>
-   <div class="getApp"><a class="btn primary" href="mac/xiaolaoshi-0.18.0-mac-arm64.zip" download aria-describedby="macSize"><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载 Mac 版</a>
-   <span id="macSize">0.18.0 · ZIP · 50.1 MB</span></div>
+   <div class="getApp"><a class="btn primary" href="mac/xiaolaoshi-0.18.1-mac-arm64.zip" download aria-describedby="macSize"><svg class="ico" aria-hidden="true"><use href="#arrowdown"/></svg>下载 Mac 版</a>
+   <span id="macSize">0.18.1 · ZIP · 48.8 MB</span></div>
   </article>
  </div>
  <p class="signnote">以上均为试用版。Windows 便携包由 GitHub Releases 提供。<a href="#install">安装与更新说明</a>　<a href="#verify">核对下载文件</a></p>
@@ -282,10 +282,10 @@
    <p>她会指出具体回答里缺少的依据，建议接下来改哪一句，也可以解释评分标准。她不会替评委打分、排名或预测获奖。涉及报名、材料和赛程，请核对当届正式通知。</p></details>
   <details id="verify"><summary>怎样核对下载文件？<svg class="ico" aria-hidden="true"><use href="#fold"/></svg></summary>
    <p>解压前，先计算 ZIP 文件的 SHA-256。请完整核对下方对应版本的结果，大小写可以忽略。若不一致，请不要打开该文件。</p>
-   <p>在 Windows 上，打开 ZIP 所在的文件夹，在地址栏输入 <code translate="no">powershell</code> 并按回车。运行 <code translate="no">Get-FileHash -Algorithm SHA256 -LiteralPath '.\XiaoLaoshi-0.18.0-Windows-x64.zip'</code>。若下载时改过文件名，请同步修改命令中的文件名。</p>
-   <p>Windows 版 0.18.0</p><code id="winDigest" class="digest" translate="no">20488948ddd9c36a7d1eb3e405f8f7cd8d24998ac7b37d805b066a097660fb86</code>
+   <p>在 Windows 上，打开 ZIP 所在的文件夹，在地址栏输入 <code translate="no">powershell</code> 并按回车。运行 <code translate="no">Get-FileHash -Algorithm SHA256 -LiteralPath '.\XiaoLaoshi-0.18.1-Windows-x64.zip'</code>。若下载时改过文件名，请同步修改命令中的文件名。</p>
+   <p>Windows 版 0.18.1</p><code id="winDigest" class="digest" translate="no">ce9e249195d5eb911531cf8382d76eee0f7947271f2f5734257874a19e02350b</code>
    <p>在 Mac 终端输入 <code translate="no">shasum -a 256</code> 并加一个空格，将下载的 ZIP 拖入窗口，按回车。</p>
-   <p>Mac 版 0.18.0</p><code id="macDigest" class="digest" translate="no">92403496d70df212b0fac60b000e28650ccd4f5f87832cb6995624133d4f833f</code>
+   <p>Mac 版 0.18.1</p><code id="macDigest" class="digest" translate="no">a73995bd476ccd3935502109178d3e9e8479be6a1d72b7fc37ebe95556582e31</code>
    <p><a href="mac/checksums.txt" download>下载全部 11 个文件的校验值</a>　<a href="files/catalog.json" download>Skill 清单（JSON）</a></p>
   </details>
  </div>
