@@ -12,6 +12,13 @@ assert(path.isAbsolute(base));
 const root=fs.mkdtempSync(path.join(base,'教学 升级 [测试]-'));
 const target=path.join(root,'XiaoLaoshi');
 const src=path.join(base,'备赛 测试','XiaoLaoshi','resources','app');
+// Report native updater failures in the isolated runner only.
+const cp=require('node:child_process');
+cp.spawn=function(file,args,options){
+ const proc=spawn(file,args,{...options,stdio:['ignore','inherit','inherit']});
+ proc.on('exit',code=>console.log('Native helper',path.basename(file),code));
+ return proc;
+};
 const tx=require(path.join(src,'updates','transaction.cjs'));
 const feed=require(path.join(src,'updates','feed.cjs'));
 const {version}=require(path.join(src,'package.json'));
