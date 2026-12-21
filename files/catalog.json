@@ -3,63 +3,63 @@
     "id": "rules",
     "title": "赛事咨询",
     "file": "contest-rules.zip",
-    "size": 21249,
-    "sha256": "b491884db262e8d6426367bcf18cfc94a0a1948b068d7a02c3cc9e3c470c4cbd"
+    "size": 21258,
+    "sha256": "bc692cd1be8e4012119358a0e0bdf321e58785792ff33ff89c036bdd43bb33e5"
   },
   {
     "id": "diagnosis",
     "title": "参赛诊断",
     "file": "contest-diagnosis.zip",
-    "size": 14712,
-    "sha256": "a7cd3aa0818ec37b1adb2eb575ea2e9d11943fd3a04b0ce188bf32d9e15b8d03"
+    "size": 14721,
+    "sha256": "e2d76200e3d8156956e08e179798f263acf4c5b780e7820deb7ac11a1c745c85"
   },
   {
     "id": "plan",
     "title": "备赛规划",
     "file": "contest-plan.zip",
-    "size": 14952,
-    "sha256": "0afdd7e6b32ab1adcdb8d869877d5bcb37b5efd8dceec1057b0454498537cd4b"
+    "size": 14962,
+    "sha256": "afd634effa28fd102530d59dbb3fc032387a1d0d86ffd53ddcfd32ab621d76b3"
   },
   {
     "id": "lesson",
     "title": "教学设计指导",
     "file": "contest-lesson.zip",
-    "size": 19102,
-    "sha256": "cb83bf7e4b6b64def46885e375165704b1ac5385dabb37afe31c56c78612cf17"
+    "size": 19109,
+    "sha256": "b0baf358c2e51ec26138797ce7c382d8f3e49678ed41f668d6d59795b850f11e"
   },
   {
     "id": "innovation",
     "title": "教学创新指导",
     "file": "contest-innovation.zip",
-    "size": 22922,
-    "sha256": "b6a0eb19af6b42cb252fdc7df0903cfe57e1c4d95f2861064c856aa9e65ba0d3"
+    "size": 22930,
+    "sha256": "ac6456c3016d26d7575bafd17c29cf062a32a6f2f3657169f6c48aaed2d6d839"
   },
   {
     "id": "review",
     "title": "材料审核",
     "file": "contest-review.zip",
-    "size": 15483,
-    "sha256": "26e1b7ebb2955bbd75d2b1a675528ea3b7b62d2375398c89f0794a88a785d68e"
+    "size": 15495,
+    "sha256": "9f4df9cc839930b814ae1860e31a1df6b794fc94d838b77610dd7bfaa17ada7b"
   },
   {
     "id": "jury",
     "title": "模拟评委",
     "file": "contest-jury.zip",
-    "size": 15124,
-    "sha256": "a85aeb9cc723cee302a672c7f60ca4f535a72ac06cb67658254bbea556ac6198"
+    "size": 15133,
+    "sha256": "00e916255a309cc241b5899afbf3f7c287d3c4157188b08431d7ee5f956ae9dd"
   },
   {
     "id": "support",
     "title": "陪伴与记忆",
     "file": "contest-support.zip",
-    "size": 14935,
-    "sha256": "ef0897fefebf5e632685dfe809ac4af4362d0911ba7ebcbd9906ac85fa6d39f9"
+    "size": 14945,
+    "sha256": "5aa841f7afb4a11628134087be4236c2e86f2314b6ca7be76125f89a7da7a59f"
   },
   {
     "id": "all",
     "title": "全部八个备赛 Skill",
     "file": "all-skills.zip",
-    "size": 138325,
-    "sha256": "2f991c90ec5ec641b78e8b2afc5572234118b9704351a22762a86f72f61aa94f"
+    "size": 138399,
+    "sha256": "82bd66f9cb0d4f763cb4d3725714a5c2197d2230ae6242cbd7b8526dd47159e8"
   }
 ]
